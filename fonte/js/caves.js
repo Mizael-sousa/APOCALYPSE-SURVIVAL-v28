@@ -24,7 +24,7 @@ return{seed:surf.seed,diff:{},seen:{},g:g,o:o,sp:floor.filter(function(i){return
 function swapped(){HC=null;cam=null;foes=[];parts=[];corpses=[]}
 var spawn=0;
 function enter(k){surf=W;var back={x:P.x,y:P.y},c=makeCave(k);c.diff=JSON.parse(JSON.stringify(P.cdone[k]||{}));for(var i in c.diff){if(c.diff[i])c.o[i]=c.diff[i];else delete c.o[i]}
-P.cv={k:k,back:back};W=c;swapped();P.x=20.5*T;P.y=17.5*T;P.dx=0;P.dy=-1;spawn=3;toast(CVN[k])}
+P.cv={k:k,back:back};W=c;swapped();P.x=20.5*T;P.y=17.5*T;P.dx=0;P.dy=-1;spawn=3;if(CVN[k])toast(CVN[k])}
 function leave(){P.cdone[P.cv.k]=W.diff;var b=P.cv.back;W=surf;delete P.cv;swapped();P.x=b.x;P.y=b.y}
 /* salvar dentro da caverna grava o mundo de fora, na entrada */
 var cSave=saveGame;saveGame=function(auto){if(!P||!P.cv)return cSave(auto);var c=W,cv=P.cv,x=P.x,y=P.y;P.cdone[cv.k]=c.diff;W=surf;P.x=cv.back.x;P.y=cv.back.y;delete P.cv;var ok=cSave(auto);W=c;P.cv=cv;P.x=x;P.y=y;return ok};

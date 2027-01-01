@@ -37,3 +37,9 @@
 34. v94: na tempestade, sair da marca azul antes do raio; árvore atingida cai com um golpe; ouvir trovão e vento; dentro de casa o som fica abafado.
 35. v94: noite sem nuvens com lua cheia (dia 5) mais clara que com lua nova; vaga-lumes e reflexo na água.
 36. v94: Configurações > Clarão dos raios: suave quase não pisca.
+37. v95: Pausa > Comunidade > Onde procurar: seguir a pista, ajudar o sobrevivente, convidar e escolher a profissão.
+38. v95: Comunidade > Erguer moradia: marcar o lugar, ver a obra subir com o construtor (ou ajudando com OK) e dois moradores se mudarem.
+39. v95: das 7h às 17h ver cada profissão trabalhar e levar ao armazém da praça; guardar e retirar itens no armazém.
+40. v95: deixar o armazém sem comida e dormir: aparece o aviso e ninguém trabalha; guardar comida resolve.
+41. v95: à noite, moradores com cama vão para casa, os outros dormem na praça e o guarda atira nas criaturas.
+42. v95: Lívia e Raul estão cercados por lobos: derrotar os lobos já conta como ajuda.

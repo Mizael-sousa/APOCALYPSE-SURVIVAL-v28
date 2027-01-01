@@ -46,9 +46,9 @@ P.npc.forEach(function(n,i){var tx=n.ox,ty=n.oy,fed=n.fed>=day(),bx=n.bed%N*T+32
 if(n.home){tx=bx;ty=by;if(!night&&fed){if(n.job!==day()){n.job=day();var j=JOB[i];if(j)n.bag[j[0]]=Math.min(30,(n.bag[j[0]]||0)+j[1])}
 if(i===0){var k=plots().filter(function(k){return plantas(W.o[k]).some(function(s){return s.g<1&&s.w<200})})[0];if(k){tx=k%N*T+32;ty=(k/N|0)*T+32;if(Math.hypot(tx-n.x,ty-n.y)<110){plantas(W.o[k]).forEach(function(s){if(s.g<1)s.w=Math.max(s.w,1440)});toast('Dara regou a plantação')}}}
 if(!(i===0&&k)){tx+=Math.cos(G.time/60+i)*130;ty+=Math.sin(G.time/60+i)*90}}
-if(night&&(i===3||i===5)){var e=foes.filter(function(e){return Math.hypot(e.x-bx,e.y-by)<260})[0];if(e){tx=e.x;ty=e.y;if(Math.hypot(e.x-n.x,e.y-n.y)<70)e.hp-=10*dt}}}
+if(night&&(i===3||i===5)&&!PROF95[n.role]){var e=foes.filter(function(e){return Math.hypot(e.x-bx,e.y-by)<260})[0];if(e){tx=e.x;ty=e.y;if(Math.hypot(e.x-n.x,e.y-n.y)<70)e.hp-=10*dt}}}
 else if(!night){tx+=Math.cos(G.time/90+i*2)*120;ty+=Math.sin(G.time/70+i)*90}
-n.sleep=night&&!(n.home&&(i===3||i===5));
+n.sleep=night&&!(n.home&&(PROF95[n.role]?n.role==='guarda':i===3||i===5));
 if(Math.hypot(n.x-P.x,n.y-P.y)<1500||window.INDO85&&INDO85(i))npcWalk(n,tx,ty,dt);else if(n.home){n.x=bx;n.y=by}});
 if(P.lab&&Math.hypot(P.x/T-P.lab[0],P.y/T-P.lab[1])<6)advance(2)};
 var wInt=interact;interact=function(){if(P.sit!=null)return wInt();var fx=P.x+P.dx*44,fy=P.y+P.dy*44,i=P.npc.findIndex(function(n){return n.dentro==null&&Math.hypot(n.x-fx,n.y-fy)<56});if(i>=0)return talk(i);
@@ -61,7 +61,7 @@ if(P.story===5){advance(5)}if(P.story>=6)return say('A verdade','A perfuração 
 wInt()};
 function radio(tower){if(!count('radio'))return say('Rádio','Sem um rádio funcional. Nina pode consertar um.',[]);if(tower)advance(1);
 var m=['Chiado... alguém pede socorro a sudeste: é Rosa, ferida.','Caio, o explorador, está nas ruínas a nordeste.'];if(P.story>=2)m.push('Coordenadas captadas: laboratório '+P.lab[0]+' L, '+P.lab[1]+' S. Cuidado à noite.');
-say('Transmissões',P.story<2?m.join('\n')+'\nPara captar o sinal forte, use uma Torre de rádio.':m.join('\n'),[])}
+GENTE95.pistas().slice(0,2).forEach(function(s){m.push(s)});say('Transmissões',P.story<2?m.join('\n')+'\nPara captar o sinal forte, use uma Torre de rádio.':m.join('\n'),[])}
 function community(){var l=P.npc.map(function(n,i){return n.met?PEOPLE[i][0]+' · '+PEOPLE[i][1]+(n.home?(n.fed>=day()?' · na base':' · com fome'):n.helped?' · ajudado':' · precisa de ajuda'):null}).filter(Boolean);open_('Comunidade',[{label:'Voltar',fn:pauseMenu}],l.join('\n')||'Você ainda não encontrou ninguém.',1,pauseMenu)}
 function story(){var s=STORY[P.story];open_('História: '+s[0],[{label:'Voltar',fn:pauseMenu}],s[1]+'\nCapítulo '+Math.min(6,P.story+1)+' de 6',1,pauseMenu)}
 var wPause=pauseMenu;pauseMenu=function(){wPause();UI.items.splice(1,0,{label:'História',fn:story},{label:'Comunidade',fn:community},{label:'Rádio',fn:function(){radio(false)}})};

@@ -49,7 +49,8 @@ window.LAR=L;
 /* moradores: casa própria, rotina, funções e conversas */
 (function(){
 var DEF={};for(var k in JOB)DEF[k]=JOB[k];
-var ROLE={lenhador:['Lenhador',['madeira',5]],minerador:['Minerador',['pedra',4]],agua:['Buscar água',['agua',3]],cozinheiro:['Cozinheiro (casa com fogão)',['comida',3]]};
+/* v95: as profissões de verdade estão em vila95.js (PROF95); aqui só a função simples de buscar água */
+var ROLE={agua:['Buscar água',['agua',3]]};function nomeF(n){return PROF95[n.role]?PROF95[n.role].n[0]:ROLE[n.role]?ROLE[n.role][0]:''}
 var FALA=[['Hoje o solo está bom.','Plantar é ter esperança.','Rego um canteiro por vez.'],['Já contou seu estoque?','Faço um bom preço pra vizinho.','Notícia também é mercadoria.'],['Beba água antes de sair.','Ferida limpa sara mais rápido.','Dormir bem também é remédio.'],['Vi pegadas estranhas na estrada.','Todo mapa esconde um atalho.','Parado eu enferrujo.'],['Isso aqui ainda tem conserto.','Não jogue peça fora.','Ferramenta se cuida.'],['Parede boa começa no chão.','Uma cerca a mais não faz mal.','Gosto de obra silenciosa.']];
 function tem(h,l){return h.o.some(function(t){return l.indexOf(t)>=0})}
 function serve(i,h){return tem(h,['cama','cama2'])&&(i!==2||tem(h,['mesa'])&&tem(h,['luminaria']))}
@@ -63,12 +64,12 @@ function lugar(){if(P.casas[P.cv.k-100].loja)return{x:20*T+32,y:13*T+44};for(var
 var tk=talk;talk=function(i){tk(i);var n=P.npc[i],l=[];
 l.push({label:'Conversar',fn:function(){var f=FALA[i].slice();if(isNight())f.push('A noite não é lugar pra passear.');if(n.home&&n.fed<day())f.push('Estou com fome, não consigo trabalhar.');if(n.casa!=null)f.push('É bom ter um teto de novo.');else f.push('Queria um canto só meu.');
 n.fala=((n.fala||0)+1)%f.length;say(PEOPLE[i][0],'“'+f[n.fala]+'”',[{label:'Continuar',fn:function(){talk(i)}}])}});
-if(n.helped&&n.casa==null)l.push({label:'Morar em uma casa',fn:function(){var usadas=P.npc.map(function(m){return m.casa});var c=CASAS.completas().filter(function(h){return usadas.indexOf(h.id)<0&&serve(i,h)}).map(function(h){return{label:'Casa '+(h.id+1)+': '+BUILD[h.m][0],fn:function(){n.casa=h.id;n.home=1;n.bed=N*N+h.i;n.fed=day()+1;close_();toast(PEOPLE[i][0]+' se mudou');saveGame()}}});
+if(n.helped&&n.casa==null)l.push({label:'Morar em uma casa',fn:function(){var c=CASAS.completas().filter(function(h){return GENTE95.vaga(h)>0&&serve(i,h)}).map(function(h){return{label:'Casa '+(h.id+1)+': '+BUILD[h.m][0],fn:function(){n.casa=h.id;n.home=1;n.bed=N*N+h.i;n.fed=day()+1;close_();toast(PEOPLE[i][0]+' se mudou');saveGame()}}});
 if(!c.length)return toast(i===2?'Precisa de casa livre com cama, mesa e luminária':'Precisa de uma casa livre com cama');open_('Casa de '+PEOPLE[i][0],c.concat([{label:'Voltar',fn:close_}]),'',1)}});
-if(n.home)l.push({label:'Função: '+(ROLE[n.role]?ROLE[n.role][0]:'habitual'),fn:function(){open_('Função de '+PEOPLE[i][0],Object.keys(ROLE).map(function(r){return{label:ROLE[r][0],fn:function(){var h=casaDe(i);if(r==='cozinheiro'&&!(h&&tem(h,['fogao'])))return toast('A casa dele precisa de um fogão');n.role=r;close_();saveGame();toast('Função definida')}}}).concat([{label:'Habitual',fn:function(){delete n.role;close_();saveGame()}}]),'',1)}});
+if(n.home)l.push({label:'Função: '+(nomeF(n)||'habitual'),fn:function(){GENTE95.escolher(n,function(){talk(i)})}});
 Array.prototype.unshift.apply(UI.items,l)};
-var up=updatePlayer;updatePlayer=function(dt){P.npc.forEach(function(n,i){var r=ROLE[n.role];if(r)JOB[i]=r[1];else if(DEF[i])JOB[i]=DEF[i];else delete JOB[i]});up(dt);};
-var cm=community;community=function(){cm();UI.info=P.npc.map(function(n,i){return n.met?PEOPLE[i][0]+': '+(n.casa!=null?'casa '+(n.casa+1):n.home?'na base':'sem casa')+(ROLE[n.role]?', '+ROLE[n.role][0].split(' (')[0]:'')+(n.home&&n.fed<day()?', com fome':''):null}).filter(Boolean).join('\n')||'Você ainda não encontrou ninguém.'};
+var up=updatePlayer;updatePlayer=function(dt){P.npc.forEach(function(n,i){var r=ROLE[n.role];if(r)JOB[i]=r[1];else if(DEF[i]&&!PROF95[n.role])JOB[i]=DEF[i];else delete JOB[i]});up(dt);};
+var cm=community;community=function(){cm();UI.info=P.npc.map(function(n,i){return n.met?PEOPLE[i][0]+': '+(n.casa!=null?'casa '+(n.casa+1):n.home?'na base':'sem casa')+(nomeF(n)?', '+nomeF(n):'')+(n.home&&n.fed<day()?', com fome':''):null}).filter(Boolean).join('\n')||'Você ainda não encontrou ninguém.'};
 var it=interact;interact=function(){var i=placing?-1:aqui();if(i>=0&&NPC_PERTO())return talk(i);it()};
 window.NPC_PERTO=function(){if(aqui()<0)return false;var p=lugar();return Math.hypot(p.x-(P.x+P.dx*44),p.y-(P.y+P.dy*44))<56};
 var dr=drawWorld;drawWorld=function(ts){dr(ts);var i=aqui();if(i<0)return;var n=P.npc[i],p=lugar(),z=CFG.zoom||1.25,ax=n.x,ay=n.y;n.x=p.x;n.y=p.y;n.mv=false;n.d=0;n.sleep=false;

@@ -76,7 +76,7 @@ function placa(){var l=[],p=P.vila85.praca;if(p)l.push(['Praça da vila',p[0]+5,
 (P.caves||[]).forEach(function(i){l.push(['Caverna',i%N,i/N|0])});P.npc.forEach(function(n,i){if(!n.met&&!n.home&&(i===2||i===3))l.push(['Pedido de socorro',n.x/T,n.y/T])});
 l=l.filter(function(a){return Math.hypot(a[1]-P.x/T,a[2]-P.y/T)>4}).sort(function(a,b){return Math.hypot(a[1]-P.x/T,a[2]-P.y/T)-Math.hypot(b[1]-P.x/T,b[2]-P.y/T)}).slice(0,7);
 say('Placa de madeira',l.map(function(a){return a[0]+': '+rumo(a[1],a[2])}).join('\n'),[])}
-function mural(){var l=P.npc.map(function(n,i){return n.helped?null:PEOPLE[i][0]+' ('+PEOPLE[i][1].toLowerCase()+') precisa de: '+cost(PEOPLE[i][5])}).filter(Boolean);
+function mural(){var l=P.npc.map(function(n,i){return n.helped?null:PEOPLE[i][0]+' ('+PEOPLE[i][1].toLowerCase()+') precisa de: '+cost(PEOPLE[i][5])}).filter(Boolean).concat(GENTE95.pistas(rumo).slice(0,3));
 say('Quadro de avisos','Hoje: '+SEASONS[season()]+', dia '+day()+'.\n'+(l.length?l.join('\n'):'Nenhum pedido pendente. A vila agradece!')+'\nReunião na praça todo dia das 17h às 19h30.',[{label:'Diário de missões',fn:function(){MIS.diario()}}])}
 function banca(tit,inf){if(isNight())return toast('A banca está fechada à noite');var TR=[['madeira',5,'comida',2],['pedra',6,'agua',3],['couro',2,'tecido',3],['ferro',2,'curativo',1],['comida',6,'ferro',2]];
 open_(tit||'Banca da vila',TR.map(function(t){return{ico:t[2],label:'Dar '+t[1]+' '+IT[t[0]]+' ('+count(t[0])+')  →  '+t[3]+' '+IT[t[2]],fn:function(){if(count(t[0])<t[1])return toast('Falta: '+IT[t[0]]);if(room(t[2])<t[3])return toast('Mochila cheia');take(t[0],t[1]);give(t[2],t[3]);beep(700,.1);banca(tit,inf)}}}).concat([{label:'Fechar',fn:close_}]),inf||'Troca justa, sem conversa fiada.',1)}
@@ -98,17 +98,18 @@ var fx=P.x+P.dx*44,fy=P.y+P.dy*44;if(P.npc.some(function(n){return n.dentro==nul
 var pr=prompt_;prompt_=function(){if(P.cv||placing||P.sit!=null)return pr();var o=W.o[mira()],u=o&&USA[o.t];if(!u||P.eq==='regador'&&o.t==='dv_stone-well'&&(P.rega||0)<REGA85)return pr();return'OK: '+u[0]};
 
 /* quem está bem na frente do jogador responde primeiro: árvore, pedra ou objeto ao lado não toma a vez */
-function aFrente(){if(P.cv||placing||P.sit!=null||!P.npc)return null;var l=P.npc.filter(function(n){return n.dentro==null}).concat(VIAJ82()),m=null,md=1e9;
+function aFrente(){if(P.cv||placing||P.sit!=null||!P.npc)return null;var l=P.npc.filter(function(n){return n.dentro==null}).concat(VIAJ82(),GENTE95.fora()),m=null,md=1e9;
 l.forEach(function(n){var x=n.x-P.x,y=n.y-P.y,f=x*P.dx+y*P.dy,lado=Math.abs(x*P.dy-y*P.dx),d=Math.hypot(x,y);if(f>0&&f<92&&lado<34&&d<md){m=n;md=d}});return m}
-var i8=interact;interact=function(){var n=aFrente();if(!n)return i8();if(n.viaj)return CONVERSA82(n);talk(P.npc.indexOf(n))};
-var p8=prompt_;prompt_=function(){var n=aFrente();if(!n)return p8();var i=P.npc.indexOf(n);return'OK: conversar'+(n.viaj?P.v82[n.viaj].met?' com '+CONVERSA82.nome(n):'':n.met?' com '+PEOPLE[i][0]:'')};
+var i8=interact;interact=function(){var n=aFrente();if(!n)return i8();if(n.sob)return GENTE95.falar(n);if(n.viaj)return CONVERSA82(n);talk(P.npc.indexOf(n))};
+var p8=prompt_;prompt_=function(){var n=aFrente();if(!n)return p8();if(n.sob)return'OK: conversar'+(n.met?' com '+GENTE95.nome(n):'');var i=P.npc.indexOf(n);return'OK: conversar'+(n.viaj?P.v82[n.viaj].met?' com '+CONVERSA82.nome(n):'':n.met?' com '+PEOPLE[i][0]:'')};
 
 /* ---------- rotina dos moradores ---------- */
 var LUGARES=[[4,5],[6,5],[5,6],[3,4],[7,4],[5,2]];
 function hora(){return G.time%1440/60}
 function casaNpc(i){var h=CASADE85(i);if(h)return h.id;for(var k=0;k<P.casas.length;k++)if(P.casas[k].dono===i&&!P.casas[k].del&&!P.casas[k].loja)return k;return null}
 function porta(id){var c=P.casas[id];return{x:(c.i%N+.5)*T,y:((c.i/N|0)+1.5)*T}}
-function plano(i){var n=P.npc[i],h=hora(),id=casaNpc(i),guarda=(i===3||i===5)&&n.home;
+function plano(i){var n=P.npc[i],h=hora(),id=casaNpc(i),prof=n.home&&PROF95[n.role],guarda=n.home&&(prof?n.role==='guarda':i===3||i===5);
+if(prof&&!isNight()&&P.wx.k!=='temp'&&h>=7&&h<17)return'';/* quem tem profissão trabalha mesmo com chuva */
 if(id!=null&&(wet()&&!isNight()||!guarda&&(h>=19.5||h<6||isNight()||wet())))return'casa';
 if(i===1&&n.helped&&!n.home&&h>=8&&h<17&&lojaId()>=0)return'loja';
 return h>=17&&h<19.5&&P.vila85&&P.vila85.praca&&(id!=null||n.helped)?'praca':''}
@@ -143,5 +144,5 @@ var sp=startPlay;startPlay=function(){tr=0;feito=null;bolha=[];PL=[];oi=new Weak
 function idMis(){for(var k=0;k<MIS.Q.length;k++)if(MIS.Q[k][0]==='Vozes do passado')return k;return -1}
 var sy=say;say=function(t,info,l){if(t==='Lia · Arqueira'&&P.v82&&P.v82.lia&&MIS.M().ok[idMis()]&&!P.v82.lia.irma){l=l.concat([{label:'Falar do Caio',fn:function(){P.v82.lia.irma=1;ganhou({cristal:4,couro:3},'Lia agradece: ');saveGame();sy('Lia · Arqueira','“O Caio está vivo? Fui com o grupo para o lago e depois perdi todo mundo.\nDiga a ele que a fita azul ainda está comigo.”',[])}}])}return sy(t,info,l)};
 var t2=talk;talk=function(i){t2(i);if(i!==3||!UI||!P.v82||!P.v82.lia||P.v82.lia.irma!==1)return;UI.items.unshift({label:'Contar que encontrou a Lia',fn:function(){P.v82.lia.irma=2;ganhou({ferro:4,curativo:2},'Caio agradece: ');saveGame();sy('Caio · Explorador','“A fita azul... é ela mesmo. Ela está viva, e tão perto!\nVocê devolveu a minha família. Não vou esquecer.”',[])}})};
-window.VILA85={montar:montar,plano:plano,rotina:rotina,usa:USA,loja:lojaId,porta:porta,solido:solido,lugarPraca:lugarPraca};
+window.VILA85={naoFecha:naoFecha,rumo:rumo,montar:montar,plano:plano,rotina:rotina,usa:USA,loja:lojaId,porta:porta,solido:solido,lugarPraca:lugarPraca};
 })();

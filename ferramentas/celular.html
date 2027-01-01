@@ -14,7 +14,7 @@ html,body{margin:0;background:#000;overflow:hidden;height:100%;touch-action:none
 /* com menu ou mapa aberto: setas no lugar da alavanca */
 body.menu #alav,body.menu #base,body.menu #pino,body.menu .acao{display:none}
 body.menu .seta,body.menu .t[data-k=back]{display:flex}
-/* canteiro: tudo se toca direto, os botões só cobririam os slots */
+/* canteiro e comunidade: tudo se toca direto, os botões só cobririam os slots */
 body.canteiro .t{display:none!important}
 body.inicio .t{display:none!important}
 @media (orientation:portrait){#c{height:60%!important}#alav{height:38%;width:50%}}
@@ -44,7 +44,7 @@ z.addEventListener('pointerdown',function(v){v.preventDefault();if(id!==null)ret
 z.addEventListener('pointermove',function(v){if(v.pointerId===id)move(v)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){z.addEventListener(n,function(v){if(v.pointerId===id)solta()})});
 addEventListener('resize',repouso);repouso();
-var era=false;setInterval(function(){var m=!!UI||mapOpen||!G.playing;document.body.classList.toggle('menu',m);document.body.classList.toggle('inicio',!G.playing);document.body.classList.toggle('canteiro',!!(UI&&UI.canteiro));if(m&&!era&&id!==null)solta();era=m},80);
+var era=false;setInterval(function(){var m=!!UI||mapOpen||!G.playing;document.body.classList.toggle('menu',m);document.body.classList.toggle('inicio',!G.playing);document.body.classList.toggle('canteiro',!!(UI&&(UI.canteiro||UI.cheia)));if(m&&!era&&id!==null)solta();era=m},80);
 addEventListener('contextmenu',function(v){v.preventDefault()});
 })();
 </script>

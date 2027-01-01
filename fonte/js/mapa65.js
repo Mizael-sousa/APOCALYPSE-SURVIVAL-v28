@@ -24,6 +24,7 @@ if(P.vila85&&P.vila85.praca)add(P.vila85.praca[0]+5,P.vila85.praca[1]+4,'praca',
 var v=P.v62&&P.v62.pos||{};for(var k in v)if(/^com/.test(k))ai(v[k],'loja','Comerciante de '+['sementes','materiais','raridades'][+k[3]]);
 (P.pois||[]).forEach(function(p){if(p.v)add(p.x,p.y,'local',LUGAR[p.k][0])});
 P.npc.forEach(function(n,i){if(n.met&&n.dentro==null)add(n.x/T,n.y/T,'morador',PEOPLE[i][0])});
+GENTE95.mapa(add);
 VIAJ82().forEach(function(n){if(P.v82[n.viaj].met)add(n.x/T,n.y/T,'morador',CONVERSA82.nome(n)||n.viaj[0].toUpperCase()+n.viaj.slice(1))})}
 /* laboratório e cartão da história, carga e maleta dos pedidos, caixas da missão de exploração (só em área já vista) */
 function buscas(){var l=[],i;for(i in LOST){var q=P.sq&&P.sq[i];if(q&&!q.n&&!q.done&&q.at)l.push([q.at,i==='1'?'Carga perdida':'Maleta perdida'])}

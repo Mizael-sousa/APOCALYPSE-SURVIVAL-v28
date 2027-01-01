@@ -5,7 +5,7 @@ var A=new Image(),J=new Image();A.src='sprites/decoracao/img01.png';J.src='sprit
 /* [piso x,y] [parede x,y] janela x, cor do tapete */
 var E={cabana:[[16,88],[176,24],101,0],casinha:[[144,88],[208,16],101,'#3f6f8f'],casapedra:[[208,88],[96,52],197,'#7a3b3b'],
 reforcada:[[16,40],[96,52],197,'#4d5a35'],casagrande:[[80,88],[80,16],132,'#8a2f4a'],refugio:[[16,40],[176,24],101,0],bunkercasa:null};
-E.casa_palha=E.cabana;E.casa_madeira=E.casinha;E.casa_pedra=E.casapedra;E.loja_vila=[E.casagrande[0],E.casagrande[1],132,0];
+E.casa_palha=E.cabana;E.casa_madeira=E.moradia=E.casinha;E.casa_pedra=E.casapedra;E.loja_vila=[E.casagrande[0],E.casagrande[1],132,0];
 window.PISO=function(x,y,i){var k=P.casas[P.cv.k-100].m,e=E[k],u=x*T,v=y*T,piso=W.g[i]===2,parede=!piso&&W.g[i+N]===2;
 if(!piso&&!parede){box(u,v,T,T,e?'#3a2218':'#2b2f33');return}
 if(!e){box(u,v,T+1,T+1,piso?'#6d7378':'#4a5056');box(u,v,T,2,'#565c61');box(u,v,2,T,'#565c61');if(parede){box(u,v+44,T,10,'#d9a521');box(u+8,v+12,6,6,'#9aa1a7');box(u+50,v+12,6,6,'#9aa1a7')}return}

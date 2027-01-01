@@ -46,7 +46,7 @@ function guardar(r,h,n){if(n.home)n.bag.comida=Math.min(30,(n.bag.comida||0)+r.c
 function bauDono(){var c=minha();if(!c||c.dono!==0)return;var o=c.bau!=null&&W.o[c.bau];
 if(!o||o.t!=='bau'){c.bau=null;for(var i=17*N;i>0;i--)if(W.g[i]===2&&!W.o[i]&&i!==17*N+20&&i!==18*N+20){c.bau=i;break}if(c.bau==null)return;o={t:'bau',items:{}};setObj(c.bau,o)}
 if(c.novo){o.items.comida=Math.min(30,(o.items.comida||0)+c.novo);c.novo=0;setObj(c.bau,o);saveGame()}}
-var dn=drawNpc;drawNpc=function(n){var i=P.npc.indexOf(n),s=rot[i];if(s&&s.fase===2&&!isNight())return;dn(n);if(n.met&&s&&s.a&&!n.mv&&s.w>0&&!isNight())text(ACAO[i],n.x,n.y-86,18,'#d8ffc8','center')};
+var dn=drawNpc;drawNpc=function(n){var i=P.npc.indexOf(n),s=rot[i];if(PROF95[n.role]&&n.home)return dn(n);if(s&&s.fase===2&&!isNight())return;dn(n);if(n.met&&s&&s.a&&!n.mv&&s.w>0&&!isNight())text(ACAO[i],n.x,n.y-86,18,'#d8ffc8','center')};
 /* portas e pertences */
 function portaDono(){if(P.cv||placing||P.dy>=0)return null;return (P.casas||[]).filter(function(c){return c.dono!=null&&!c.del&&!c.loja&&Math.abs(P.x-(c.i%N*T+32))<34&&P.y>(c.i/N|0)*T+60&&P.y<(c.i/N|0)*T+128})[0]}
 var it=interact;interact=function(){var c=portaDono();if(c&&R(c.dono).c<50&&P.npc[c.dono].dentro===P.casas.indexOf(c)){beep(160,.07,'square',.1);setTimeout(function(){beep(160,.07,'square',.1)},160);return talk(c.dono)}if(c&&R(c.dono).c<50)return toast(PEOPLE[c.dono][0]+' ainda não confia em você ('+R(c.dono).c+'/50)');
