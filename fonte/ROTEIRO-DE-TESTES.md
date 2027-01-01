@@ -49,3 +49,9 @@
 46. v96: alimentar, esperar e coletar ovos, leite e lã; fiar a lã na mochila; omelete e queijo no fogão.
 47. v96: Comunidade > Animais: abrir cada cartão, mandar todos à vila, alimentar os de perto.
 48. v96: lobo e javali atacam criaturas ao lado do jogador e perto da vila.
+49. v97: Comunidade > Defesa: ver dia, lado, ondas previstas e a comparação entre defesa e ameaça. Chamar horda hoje (entre 6h e 18h).
+50. v97: avisos às 8h, 18h e 19h30; ataque às 20h em ondas, com faixa no topo e setas para criaturas fora da tela.
+51. v97: Oficina > Defesa: colocar paliçada, estrepes, braseiro, torre e estandarte; chegar perto, reparar e melhorar.
+52. v97: deixar uma criatura saquear o armazém: ela foge com a carga; derrotada, devolve. A horda leva no máximo 40%.
+53. v97: dormir, entrar em caverna ou ficar longe na noite da horda: de manhã sai o relatório.
+54. v97: salvar no meio do ataque e carregar: a onda recomeça. Desligar e ligar as hordas.

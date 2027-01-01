@@ -95,12 +95,12 @@ if(W.g[i]===3&&window.ehPonte&&ehPonte(x,y))desenhaPonte(x,y);
 else if(!o&&h%7<2&&ehGrama(x,y))X.drawImage(ESTC,(h%59===1?5+h%2:4)*32,est*32,32,32,x*T+Math.sin(clock*2+x)*2,y*T,T,T);
 if(o)list.push({y:o.t==='pedra'?y*T+38+((h>>>8)%7)-3:o.t==='portao'?y*T+(o.open?8:36):y*T+60,o:o,x:x*T,oy:y*T,h:h})}
 foes.forEach(e=>{if(e.px===undefined){e.px=e.x;e.py=e.y;e.ph=e.hp;e.dor=0;e.d=0}var dx=e.x-e.px,dy=e.y-e.py,m=Math.hypot(dx,dy)/Math.max(.001,fdt);if(m>18)e.d=dirOf(dx,dy);if(e.hp<e.ph){e.dor=.3;e.hurt=clock}e.dor-=fdt;e.px=e.x;e.py=e.y;e.ph=e.hp;
-var a=e.dor>0?6:e.c>.75?3:m>96?2:m>6?1:0;if(a===3)e.d=dirOf(P.x-e.x,P.y-e.y);list.push({y:e.y+20,e:e,a:a,f:a===3?Math.min(5,(1.2-e.c)*13|0):(clock*(a===2?14:8)+e.w*9|0)%6})});
+var a=e.dor>0?6:e.c>.75?3:m>96?2:m>6?1:0;if(a===3)e.d=e.ax!=null?dirOf(e.ax-e.x,e.ay-e.y):dirOf(P.x-e.x,P.y-e.y);list.push({y:e.y+20,e:e,a:a,f:a===3?Math.min(5,(1.2-e.c)*13|0):(clock*(a===2?14:8)+e.w*9|0)%6})});
 /* mortos ficam no chão: desenhados antes de tudo que está em pé */corpses.forEach(c=>list.push({y:c.y-1e5,c:c}));ABATIDOS.forEach(a=>list.push({y:a.y-1e5,an:a}));list.push({y:P.y+20,p:1});/* só quem está na tela (com folga para nomes e balões) */var naTela=a=>a.x>cx-260&&a.x<cx+vw+260&&a.y>cy-200&&a.y<cy+vh+260;P.npc.forEach(a=>{if(a.dentro==null&&naTela(a))list.push({y:a.y+20,np:a})});P.an.concat(wild,VIAJ82()).forEach(a=>{if(naTela(a))list.push({y:a.y+20,an:a})});
 list.sort((a,b)=>a.y-b.y).forEach(q=>{if(q.fn)q.fn();else if(q.o&&window.drawWall&&drawWall(q)){}else if(q.o){var o=q.o,tree=o.t==='arvore';
 X.globalAlpha=o.open?.35:(tree&&Math.abs(P.x-q.x-32)<50&&P.y<q.y&&P.y>q.y-130?.45:1);shadow(q.x+32,q.oy+58,tree?34:24);
 if(tree)drawArvore(q);else if(OBJ.indexOf(o.t)>=0)X.drawImage(IMG.cenario,OBJ.indexOf(o.t)*48,0,48,64,q.x-16,q.oy-64,96,128);X.globalAlpha=1}
-else if(q.e){var e=q.e;shadow(e.x,e.y+20,20);X.globalAlpha=q.a===6?.6:1;frame(e.k,q.a,e.d,q.f,e.x,e.y);X.globalAlpha=1;if(e.hp<KIND[e.k][0]||Math.hypot(e.x-P.x,e.y-P.y)<420){var tp={golem:90,orc:76}[e.k]||62;box(e.x-30,e.y-tp,60,8,'#200c12');box(e.x-29,e.y-tp+1,58*Math.max(0,e.hp)/KIND[e.k][0],6,'#e8504a')}}
+else if(q.e){var e=q.e;shadow(e.x,e.y+20,20);X.globalAlpha=q.a===6?.6:1;frame(e.k,q.a,e.d,q.f,e.x,e.y);X.globalAlpha=1;if(e.hp<(e.max||KIND[e.k][0])||Math.hypot(e.x-P.x,e.y-P.y)<420){var tp={golem:90,orc:76,bruto97:112}[e.k]||62;box(e.x-30,e.y-tp,60,8,'#200c12');box(e.x-29,e.y-tp+1,58*Math.max(0,e.hp)/(e.max||KIND[e.k][0]),6,'#e8504a')}}
 else if(q.c)frame(q.c.k,7,q.c.d,Math.min(5,q.c.t*9|0),q.c.x,q.c.y);
 else if(q.an)drawAnimal(q.an);else if(q.np)drawNpc(q.np);else desenhaJogador()});
 if(window.drawRoofs)drawRoofs();

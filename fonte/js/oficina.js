@@ -1,6 +1,7 @@
 /* ===== OFICINA: receitas + construção numa tela só ===== */
 var craftMenu,buildMenu;
 (function(){
+/* largura de cada aba: cabem todas na tela */window.abaW=function(){return Math.min(228,1596/(TABS.length+2)|0)};
 function abas(){return[['Itens',REC.map(function(r){return r[0]})]].concat(TABS,[['Mochila',[]]])}
 /* a aba Mochila abre a mochila; fechar volta para a Oficina como estava */
 function mochila(S){invMenu();UI.volta=function(){S.top=false;UI=S}}
@@ -9,7 +10,7 @@ function linhas(s,x,y){var l='';String(s||'').split(' ').forEach(function(p){if(
 function abrir(tab){var S={tab:tab,i:0,top:false,back:close_};S.ehMochila=function(t){return t===TABS.length+1};S.mochila=function(){if(S.ehMochila(S.tab)){S.tab=S.ult||0;S.i=0}mochila(S)};
 S.draw=function(){composeA();var T_=abas(),l=T_[S.tab][1],bolsa=S.ehMochila(S.tab),id=l[S.i],c=bolsa?0:custo(S.tab,id),item=!S.tab;
 box(0,0,1920,1080,'#0008');panelW(130,70,1660,950);panelW(690,30,540,110);ink('Oficina',960,108,52,null,'center');
-T_.forEach(function(t,n){var on=n===S.tab,x=190+n*228;panelW(x,on?166:178,218,on?96:84);if(S.top&&on)box(x+20,186,178,56,'#ffe96e');ink(t[0],x+109,224,30,null,'center')});
+T_.forEach(function(t,n){var on=n===S.tab,p=abaW(),x=190+n*p;panelW(x,on?166:178,p-10,on?96:84);if(S.top&&on)box(x+20,186,p-50,56,'#ffe96e');ink(t[0],x+(p-10)/2,224,t[0].length>10?25:30,null,'center')});
 if(bolsa){thumb('bau',880,400,160);ink('Mochila '+P.inv.filter(Boolean).length+'/24',960,640,44,null,'center');return ink('OK: abrir a mochila',960,710,32,'#2f6b1c','center')}
 var cartas=!item&&T_[S.tab][0]==='Tipo de casa';if(cartas)l.forEach(function(k,n){var x=205+n*303,on=n===S.i;box(x,300,291,540,on&&!S.top?'#d8341c':'#a8642a');box(x+7,307,277,526,on?'#fff0bc':'#e3b56a');thumb(k,x+5,330,281);ink(BUILD[k][0],x+145,690,30,null,'center');ink(INFO(k).split('.')[0],x+145,740,26,null,'center');ink(canPay(BUILD[k][1])?'Pode construir':'Faltam materiais',x+145,790,24,canPay(BUILD[k][1])?'#2f6b1c':'#b3261e','center')});
 var fil=S.i/5|0,tot=Math.ceil(l.length/5);if(S.pri===undefined||S.i===0)S.pri=0;S.pri=Math.max(fil-2,Math.min(S.pri,fil));/* três fileiras por vez */

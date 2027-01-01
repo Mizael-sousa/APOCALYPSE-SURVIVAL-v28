@@ -16,7 +16,7 @@ canPlace=function(){var i=front();if(placing==='demolir')return !!((W.o[i]&&BUIL
 var place=function(){var i=front(),k=placing;if(!canPlace())return toast('Não é possível aqui');
 if(k==='demolir'){var o=W.o[i],t=o&&BUILD[o.t]?o.t:P.floor[i];if(o&&BUILD[o.t]){if(o.items&&Object.keys(o.items).length)return toast('Esvazie o baú antes');setObj(i,null)}else{delete P.floor[i];sujaChao()}for(var r in BUILD[t][1])recebe(r,Math.ceil(BUILD[t][1][r]/2))}
 else{if(!canPay(BUILD[k][1])){placing=null;return toast('Faltam materiais')}pay(BUILD[k][1]);if(FLOOR[k]){P.floor[i]=k;sujaChao()}else setObj(i,{t:k});P.stats['c_'+k]=(P.stats['c_'+k]||0)+1}
-var keep=/^(parede|paredep|cerca|piso|pisop|fundacao|demolir)$/.test(k);if(!keep)placing=null;toast(k==='demolir'?'Demolido':BUILD[k][0]+' construído');act(5);burst(i%N*T+32,(i/N|0)*T+40,'#c9a86a');beep(300,.15,'square')};
+var keep=/^(parede|paredep|cerca|piso|pisop|fundacao|demolir|palicada97|estrepe97)$/.test(k);if(!keep)placing=null;toast(k==='demolir'?'Demolido':BUILD[k][0]+' construído');act(5);burst(i%N*T+32,(i/N|0)*T+40,'#c9a86a');beep(300,.15,'square')};
 var baseInteract=interact;
 interact=function(){var i=front(),o=W.o[i];if(o&&o.t==='porta'&&o.open&&[[-20,-20],[20,-20],[-20,20],[20,20]].some(function(c){return Math.floor((P.y+c[1])/T)*N+Math.floor((P.x+c[0])/T)===i}))return toast('Saia do vão da porta');
 if(W.g[i]===1&&!o)P.stats.fonte=1;baseInteract()};
