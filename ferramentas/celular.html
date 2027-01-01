@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><title>Apocalypse Survival</title><style>html,body{margin:0;background:#000;overflow:hidden;width:100%;height:100%}canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+html,body{margin:0;background:#000;overflow:hidden;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;top:0;left:0;width:100%!important;height:100%!important;object-fit:contain}
+.t{position:fixed;width:56px;height:56px;border-radius:50%;background:rgba(14,22,38,.5);border:2px solid rgba(255,233,176,.6);color:#fff;font:bold 11px sans-serif;display:flex;align-items:center;justify-content:center;z-index:9;box-sizing:border-box;touch-action:none}
+.t.on{background:rgba(255,210,63,.55)}
+.t[data-k=a]{width:72px;height:72px;font-size:14px;border-color:#ffd23f}
+.seta,.t[data-k=back]{display:none}
+.seta{width:48px;height:48px}
+#alav{position:fixed;left:0;bottom:0;width:42%;height:62%;z-index:8;touch-action:none}
+#base,#pino{position:fixed;border-radius:50%;box-sizing:border-box;pointer-events:none;z-index:8}
+#base{width:116px;height:116px;border:2px solid rgba(255,233,176,.45);background:rgba(14,22,38,.35)}
+#pino{width:52px;height:52px;background:rgba(255,233,176,.55);border:2px solid rgba(255,255,255,.7)}
+#pino.corre{background:rgba(255,210,63,.85)}
+/* com menu ou mapa aberto: setas no lugar da alavanca */
+body.menu #alav,body.menu #base,body.menu #pino,body.menu .acao{display:none}
+body.menu .seta,body.menu .t[data-k=back]{display:flex}
+/* canteiro: tudo se toca direto, os botões só cobririam os slots */
+body.canteiro .t{display:none!important}
+body.inicio .t{display:none!important}
+@media (orientation:portrait){#c{height:60%!important}#alav{height:38%;width:50%}}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!--JOGO-->
+<div id="alav"></div><div id="base"></div><div id="pino"></div>
+<div class="t seta" data-k="up" style="left:calc(46px + env(safe-area-inset-left));bottom:106px">▲</div><div class="t seta" data-k="down" style="left:calc(46px + env(safe-area-inset-left));bottom:6px">▼</div><div class="t seta" data-k="left" style="left:calc(4px + env(safe-area-inset-left));bottom:56px">◀</div><div class="t seta" data-k="right" style="left:calc(88px + env(safe-area-inset-left));bottom:56px">▶</div>
+<div class="t" data-k="a" style="right:calc(68px + env(safe-area-inset-right));bottom:10px">USAR</div><div class="t acao" data-k="b" style="right:calc(8px + env(safe-area-inset-right));bottom:76px">BATER</div><div class="t acao" data-k="x" style="right:calc(134px + env(safe-area-inset-right));bottom:76px">ITEM</div><div class="t acao" data-k="y" style="right:calc(72px + env(safe-area-inset-right));bottom:128px">BOLSA</div>
+<div class="t acao" data-k="start" style="right:calc(8px + env(safe-area-inset-right));top:42%;width:48px;height:48px;font-size:10px">MENU</div><div class="t acao" data-k="select" style="left:calc(8px + env(safe-area-inset-left));top:8px;width:48px;height:48px;font-size:10px">MAPA</div><div class="t" data-k="back" style="right:calc(8px + env(safe-area-inset-right));bottom:84px">VOLTAR</div>
+<script>
+/* controles de toque da versão de celular */
+(function(){
+if(!CFG.zoom){CFG.zoom=1.5;saveCfg()}/* tela pequena: mundo um pouco maior */
+document.querySelectorAll('.t').forEach(function(e){var k=e.dataset.k;
+e.addEventListener('pointerdown',function(v){v.preventDefault();try{e.setPointerCapture(v.pointerId)}catch(x){}e.classList.add('on');press(k)});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(n){e.addEventListener(n,function(){e.classList.remove('on');release(k)})})});
+/* alavanca: nasce onde o polegar encosta; no fim do curso, corre */
+var z=document.getElementById('alav'),b=document.getElementById('base'),p=document.getElementById('pino'),id=null,cx=0,cy=0,R=50;
+function poe(e,x,y,t){e.style.left=x-t/2+'px';e.style.top=y-t/2+'px'}
+function repouso(){var r=z.getBoundingClientRect();cx=r.left+Math.max(84,r.width*.3);cy=r.bottom-84;poe(b,cx,cy,116);poe(p,cx,cy,52);b.style.opacity=p.style.opacity=.55;p.className=''}
+function solta(){id=null;['left','right','up','down'].forEach(function(k){if(held[k])release(k)});running=false;repouso()}
+function move(v){var dx=v.clientX-cx,dy=v.clientY-cy,d=Math.hypot(dx,dy),m=Math.min(R,d),a=d||1;poe(p,cx+dx/a*m,cy+dy/a*m,52);
+var q={left:dx<-d*.38,right:dx>d*.38,up:dy<-d*.38,down:dy>d*.38};for(var k in q){var on=d>12&&q[k];if(on&&!held[k]){lastTap[k]=0;press(k)}else if(!on&&held[k])release(k)}
+running=d>R*1.05;p.className=running?'corre':''}
+z.addEventListener('pointerdown',function(v){v.preventDefault();if(id!==null)return;id=v.pointerId;try{z.setPointerCapture(id)}catch(x){}audio();ENTRADA='toque';cx=v.clientX;cy=v.clientY;poe(b,cx,cy,116);poe(p,cx,cy,52);b.style.opacity=p.style.opacity=1});
+z.addEventListener('pointermove',function(v){if(v.pointerId===id)move(v)});
+['pointerup','pointercancel','lostpointercapture'].forEach(function(n){z.addEventListener(n,function(v){if(v.pointerId===id)solta()})});
+addEventListener('resize',repouso);repouso();
+var era=false;setInterval(function(){var m=!!UI||mapOpen||!G.playing;document.body.classList.toggle('menu',m);document.body.classList.toggle('inicio',!G.playing);document.body.classList.toggle('canteiro',!!(UI&&UI.canteiro));if(m&&!era&&id!==null)solta();era=m},80);
+addEventListener('contextmenu',function(v){v.preventDefault()});
+})();
+</script>
+</body></html>

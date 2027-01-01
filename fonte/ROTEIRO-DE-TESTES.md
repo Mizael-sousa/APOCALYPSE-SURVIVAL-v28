@@ -1,0 +1,39 @@
+# Roteiro de testes (TV: controle; celular: botões na tela)
+
+1. Coletar: cortar árvore, minerar pedra, coletar arbusto, vasculhar caixa e ruína.
+2. Pausa > Construir e Receitas > Casas: conferir materiais e o desenho fantasma.
+3. Confirmar em área livre (verde). Em cima de árvore/água deve ficar vermelho.
+4. Olhar para a porta (de baixo para cima) e apertar OK.
+5. Andar encostando em todas as paredes e móveis; usar cama, fogão e bancada.
+6. Baú: guardar 1, guardar pilha, guardar tudo, retirar tudo.
+7. Sair pela SAÍDA e entrar de novo.
+8. Salvar, fechar o jogo, abrir e Continuar.
+9. Conferir casa, móveis e itens do baú.
+10. Plantio: canteiro, plantar, regar, colher. Repetir na estufa.
+11. Animais: galinheiro e curral; alimentar, esperar, coletar.
+12. Caverna: espinhos tiram vida só quando erguidos; castiçais iluminam.
+13. Som: ouvir golpe e dor; Configurações > Efeitos desligado deve silenciar.
+14. Mochila: nomes longos sem sobrepor.
+15. TV: Configurações > Medidor de desempenho; anotar quadros/s e "pior" na floresta, na vila e na caverna.
+16. v85: ir à praça (P no mapa) às 17h e ver os moradores chegarem; à noite, bater na porta de um deles.
+17. v85: enxada na grama, semente na barra rápida, regador no rio, foice na colheita.
+18. v85: oferecer comida 3 vezes a uma ovelha, com um curral construído.
+19. v85 celular: alavanca, correr no fim do curso, tocar direto nos menus.
+20. v85 TV: conferir todos os botões do controle e o volume em Configurações.
+20. v87 celular: tocar num espaço da barra rápida seleciona; tocar no chão durante a construção escolhe o local; USAR constrói.
+21. v87: registrar uma placa como base e abrir o mapa (marcador verde); descobrir um acampamento (marcador L).
+22. v88: Construir > Tipo de casa: erguer as três, entrar, guardar algo num baú, sair do jogo e conferir.
+23. v88: entrar na loja ao lado da praça, trocar no balcão; à noite deve estar fechada.
+24. v88: seguir a Clara por um dia e conversar sobre os seis assuntos.
+25. v88: chegar perto de urso, javali, veado e lobo; ele encara, corre atrás e desiste quando você se afasta.
+26. v88: ver as pedras na montanha, na beira do rio e nas ruínas.
+27. v89: andar em volta de um lobo, urso, javali e veado; o desenho deve virar nas 8 direções e, na morte, ficar caído uns 10 s.
+28. v90: andar por cima de um canteiro; plantar 9 sementes, misturando culturas; tentar regar sem o regador (não pode); regar com ele; colher uma por uma e com a foice; salvar, sair e conferir.
+29. v91: ficar atrás de uma árvore ou cerca com um lobo perseguindo (ele dá a volta); passar por cima de um animal morto; na Oficina, abrir a aba Mochila e voltar.
+30. v92: fabricar a enxada, abrir um canteiro pelo bloco no chão, andar por cima, abrir a interface, plantar os 9 slots, fechar e abrir, regar, esperar e colher um por um.
+31. v93: com a enxada na mão, apertar BATER: o bloco some e a arma de antes volta; apertar de novo bate normalmente.
+32. v94: Pausa > Clima e calendário: conferir a previsão e esperar a troca; o tempo muda aos poucos, com aviso antes da tempestade.
+33. v94: na chuva, ver gotas, respingos e poças; um canteiro plantado e seco volta a ter água e o regador enche devagar.
+34. v94: na tempestade, sair da marca azul antes do raio; árvore atingida cai com um golpe; ouvir trovão e vento; dentro de casa o som fica abafado.
+35. v94: noite sem nuvens com lua cheia (dia 5) mais clara que com lua nova; vaga-lumes e reflexo na água.
+36. v94: Configurações > Clarão dos raios: suave quase não pisca.
