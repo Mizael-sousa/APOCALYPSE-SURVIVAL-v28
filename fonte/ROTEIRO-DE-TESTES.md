@@ -43,3 +43,9 @@
 40. v95: deixar o armazém sem comida e dormir: aparece o aviso e ninguém trabalha; guardar comida resolve.
 41. v95: à noite, moradores com cama vão para casa, os outros dormem na praça e o guarda atira nas criaturas.
 42. v95: Lívia e Raul estão cercados por lobos: derrotar os lobos já conta como ajuda.
+43. v96: chegar perto de galinha, vaca, ovelha, cabra ou porco selvagem e oferecer comida até os corações completarem; o animal segue o jogador.
+44. v96: lobo e javali: jogar comida de longe, esperar comer e repetir. Bater neles zera a confiança.
+45. v96: levar o animal até a vila: com curral ou galinheiro com vaga ele se instala, sem vaga vive solto. Ver pastar, correr, comer e dormir à noite.
+46. v96: alimentar, esperar e coletar ovos, leite e lã; fiar a lã na mochila; omelete e queijo no fogão.
+47. v96: Comunidade > Animais: abrir cada cartão, mandar todos à vila, alimentar os de perto.
+48. v96: lobo e javali atacam criaturas ao lado do jogador e perto da vila.

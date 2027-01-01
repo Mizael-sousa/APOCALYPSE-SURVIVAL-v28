@@ -6,7 +6,7 @@
 /* n: nome, ico: ícone, fer: ferramenta na mão, faz: explicação */
 var PROF95={
 lenhador:{n:['Lenhador','Lenhadora'],ico:'machado',fer:'machado',cor:'#c98b4a',faz:'Derruba árvores em volta da vila e planta um broto no lugar. Traz madeira.'},
-agricultor:{n:['Agricultor','Agricultora'],ico:'enxada',fer:'enxada',cor:'#8fd15a',faz:'Rega, colhe e replanta os canteiros e as estufas. Usa as sementes do armazém.'},
+agricultor:{n:['Agricultor','Agricultora'],ico:'enxada',fer:'enxada',cor:'#8fd15a',faz:'Rega, colhe e replanta os canteiros e as estufas. Também alimenta os animais da vila e guarda ovos, leite e lã no armazém.'},
 cozinheiro:{n:['Cozinheiro','Cozinheira'],ico:'ensopado',fer:null,cor:'#ff9a5a',faz:'Faz ensopado na fogueira da praça com a comida do armazém. Quem come ensopado trabalha mais rápido.'},
 minerador:{n:['Minerador','Mineradora'],ico:'picareta',fer:'picareta',cor:'#a9b4c8',faz:'Quebra pedras. Traz pedra e, às vezes, ferro.'},
 construtor:{n:['Construtor','Construtora'],ico:'martelo95',fer:'martelo95',cor:'#ffd23f',faz:'Ergue as moradias em obra. Sem obra, serra tábuas quando sobra madeira no armazém (30 ou mais).'},
@@ -93,7 +93,7 @@ box(x+6,y+w-18,w-12,14,'#8b7757');[x+2,x+w-12].forEach(function(a){box(a,y+w*.2,
 atlas('lenha',x+w+6,y+w+2,1.2);box(x+w*.2,y+w*.06,w*.6,16,'#05080f');box(x+w*.2+3,y+w*.06+3,(w*.6-6)*p,10,'#ffd23f');return true};
 
 /* ---------- dia da vila: comida, horários, quem está longe ---------- */
-function alimentar(){var v=V(),h=hora();if(h<6)return;var falta=0;moradores().forEach(function(a){if(a.fed>=day())return;if(est('ensopado')>0){poeEst('ensopado',-1);a.fed=day();a.bom=1}else if(est('comida')>0){poeEst('comida',-1);a.fed=day();a.bom=0}else falta++});
+function alimentar(){var v=V(),h=hora();if(h<6)return;var falta=0;moradores().forEach(function(a){if(a.fed>=day())return;if(est('ensopado')>0){poeEst('ensopado',-1);a.fed=day();a.bom=1}else if(est('comida')>0||est('ovo')>0||est('leite')>0){poeEst(est('comida')>0?'comida':est('ovo')>0?'ovo':'leite',-1);a.fed=day();a.bom=0}else falta++});
 if(falta&&v.dia!==day()){v.dia=day();toast('Falta comida no armazém: '+falta+(falta>1?' moradores não vão':' morador não vai')+' trabalhar hoje')}}
 function comeu(a){return a.fed>=day()||hora()<6&&a.fed>=day()-1}
 function plano(s){var h=hora();if(s.role==='guarda'&&comeu(s))return h>=9&&h<14?'casa':P.wx.k==='temp'&&!isNight()?'casa':'';if(isNight()||h>=19.5||h<6||P.wx.k==='temp')return'casa';return h<7||h>=17||!comeu(s)||!s.role?'praca':''}
@@ -102,7 +102,7 @@ function ritmo(a){return((a.sob?F(a).tal:{0:'agricultor',5:'construtor'}[npcI(a)
 function minutosDeTrabalho(a,b){var t=0;for(var d=Math.floor(a/1440);d<=Math.floor(b/1440);d++)t+=Math.max(0,Math.min(b,d*1440+1020)-Math.max(a,d*1440+420));return t}
 /* longe da tela o trabalho é contado pelo relógio, no mesmo ritmo de quem trabalha à vista */
 function render(a){var r=a.role;if(r==='lenhador')poeEst('madeira',3);else if(r==='minerador'){poeEst('pedra',2);if(Math.random()<.18)poeEst('ferro',1)}else if(r==='cozinheiro')cozinhar();
-else if(r==='agricultor'){var t=mundo(tarefaRoca);if(t)mundo(function(){lancar(t.fim())})}else if(r==='construtor'){var o=obras();if(o.length)avancar(o[0]);else serrar()}}
+else if(r==='agricultor'){var t=mundo(function(){return tarefaRoca()||ANIMAIS96.tarefa(est,poeEst,{},centro())});if(t)mundo(function(){lancar(t.fim())})}else if(r==='construtor'){var o=obras();if(o.length)avancar(o[0]);else serrar()}}
 function cozinhar(){if(est('comida')<4||est('ensopado')>=20)return false;poeEst('comida',-2);poeEst('ensopado',2);return true}
 function serrar(){if(est('madeira')<30||est('tabua')>=60)return false;poeEst('madeira',-2);poeEst('tabua',1);return true}
 function lancar(c){for(var k in c)poeEst(k,c[k])}
@@ -117,7 +117,7 @@ function rt(a){var r=RT.get(a);if(!r){r={e:'pausa',t:2+Math.random()*6,msg:'',w:
 function soltar(a){var i=tileOf(a);if(passa(i))return;for(var r=1;r<6;r++)for(var y=-r;y<=r;y++)for(var x=-r;x<=r;x++){var j=i+y*N+x;if(passa(j)){a.x=px(j)[0];a.y=px(j)[1];return}}}
 function ir(a,x,y,dt){if(Math.hypot(a.x-P.x,a.y-P.y)>1500&&Math.hypot(x-P.x,y-P.y)>1100){a.x=x;a.y=y;a.mv=false;return 0}var d=Math.hypot(x-a.x,y-a.y);if(d>44)return ANDAR85(a,x,y,dt);
 /* ANDAR85 para a 40 px do destino: aqui anda o resto, sem entrar em quadrado fechado */
-if(d<4){a.mv=false;return 0}var v=Math.min(d,90*dt),nx=a.x+(x-a.x)/d*v,ny=a.y+(y-a.y)/d*v,t=(ny/T|0)*N+(nx/T|0);if(t!==tileOf(a)&&!passa(t)){a.mv=false;return 0}a.d=dirOf(x-a.x,y-a.y);a.x=nx;a.y=ny;a.mv=true;return d}
+if(d<4){a.mv=false;return 0}var v=Math.min(d,90*dt),nx=a.x+(x-a.x)/d*v,ny=a.y+(y-a.y)/d*v,t=(ny/T|0)*N+(nx/T|0);if(t!==tileOf(a)&&!passa(t)||naPedra(nx,ny).length>naPedra(a.x,a.y).length){a.mv=false;return 0}a.d=dirOf(x-a.x,y-a.y);a.x=nx;a.y=ny;a.mv=true;return d}
 function px(i){return[i%N*T+32,(i/N|0)*T+32]}
 /* a partir de onde a pessoa está, acha a pé o alvo mais perto: [onde ficar, alvo]. Assim nunca escolhe algo sem caminho */
 function buscar(a,teste,raio){var c=centro(),ini=tileOf(a),q=[ini],v=new Uint8Array(N*N);v[ini]=1;for(var k=0;k<q.length;k++){var i=q[k],d,j;for(d=0;d<4;d++){j=i+[N,-N,1,-1][d];if(RES[j]>clock||Math.hypot(j%N-c[0],(j/N|0)-c[1])>raio)continue;if(teste(j))return[i,j]}
@@ -131,7 +131,7 @@ minerador:function(a){var b=buscar(a,ehT('pedra'),40);return b?alvo(b,9,function
 cozinheiro:function(a){if(est('comida')<4)return'Falta comida no armazém';if(est('ensopado')>=20)return'Panela cheia';var b=buscar(a,function(j){return ehT('fogueira')(j)},12);return b?alvo(b,12,function(){return cozinhar()?{}:null}):'Sem fogueira na praça'},
 construtor:function(a){if(obras().length){var b=buscar(a,function(j){var o=W.o[j];return o&&(o.t==='casa'||o.t==='lote')&&P.casas[o.id]&&P.casas[o.id].ob!=null&&!P.casas[o.id].del},60);if(!b)return'Não chega até a obra';var id=W.o[b[1]].id,r=alvo(b,9,function(){avancar(id);return{}});RES[b[1]]=0;r.ok=function(){return P.casas[id].ob!=null&&!P.casas[id].del};return r}
 if(est('madeira')<30)return'Sem obra e pouca madeira';if(est('tabua')>=60)return'Armazém cheio de tábuas';b=buscar(a,ehT('armazem95'),30);if(b){b=alvo(b,9,function(){return serrar()?{}:null});RES[b.i]=0}return b||'Não chega ao armazém'},
-agricultor:function(a){var t=tarefaRoca();if(!t)return !plots().length?'Faltam canteiros':plots().some(function(k){return covas(W.o[k]).some(function(s){return !s})})?'Faltam sementes da estação':'Canteiros em dia';if(!passa(t.i)){var b=buscar(a,function(j){return j===t.i},60);if(!b){RES[t.i]=clock+120;return'Não chega à estufa'}t.x=px(b[0])[0];t.y=px(b[0])[1]}RES[t.i]=clock+110;return t}};
+agricultor:function(a){var t=tarefaRoca()||ANIMAIS96.tarefa(est,poeEst,RES,centro());if(!t)return !plots().length?'Faltam canteiros':plots().some(function(k){return covas(W.o[k]).some(function(s){return !s})})?'Faltam sementes da estação':'Canteiros em dia';if(!passa(t.i)){var b=buscar(a,function(j){return j===t.i},60);if(!b){RES[t.i]=clock+120;return'Não chega até lá'}t.x=px(b[0])[0];t.y=px(b[0])[1]}RES[t.i]=clock+110;return t}};
 /* próximo serviço da roça: colher, depois regar, depois plantar no que está vazio */
 function boa(c){return CROPS[c][3][season()]>0}
 function melhorSemente(o){var m=-1,v=0;CROPS.forEach(function(c,n){var e=est('s_'+c[0]),f=o.e?1:c[3][season()];if(e&&f>0&&f*100+Math.min(e,50)>v){v=f*100+Math.min(e,50);m=n}});return m}
@@ -190,7 +190,7 @@ var sp=startPlay;startPlay=function(){sp();feito=null;RT=new WeakMap();RES={};QU
 /* ferramenta na mão; trabalhando, sobe e desce */
 function naMao(a,atras){var p=PROF95[a.role],r=RT.get(a);if(!p||a.sleep||!r||!(r.e==='faz'||r.e==='ir'||a.role==='guarda'&&a.dentro==null)||(a.d===1)!==atras)return;var esp=a.d===2||a.d===1,l=esp?-1:1,x=a.x+l*15,y=a.y+4;
 if(a.role==='cozinheiro'){if(r.e==='faz'){var q=Math.sin(clock*6)*7;box(x+q-2,y-20,4,24,'#3a2213');box(x+q-1,y-20,2,22,'#c48d55');box(x+q-4,y+2,8,6,'#8a5d36')}return}
-var fer=p.fer,g;if(a.role==='agricultor'&&r.a&&r.a.tipo)fer=[0,'enxada','regador','foice'][r.a.tipo];
+var fer=p.fer,g;if(a.role==='agricultor'&&r.a&&r.a.tipo)fer=[0,'enxada','regador','foice'][r.a.tipo];if(a.role==='agricultor'&&r.a&&r.a.bicho)return;
 if(r.e==='faz'){var k=1-Math.max(0,r.g)/.8,e=k<.6?k/.6*.3:.3+Math.min(1,(k-.6)/.25)*.7;g=fer==='regador'?.35+Math.sin(clock*5)*.1:-1.9+e*2.2;y-=(1-e)*8;if(fer==='regador')for(var n=0;n<3;n++)box(x+l*(26+n*4),y+4+((clock*60+n*9)%22),3,5,'#8fd0ff')}
 else{var t=FERR[fer];g=t?t[5]:(FERR_ICO[fer]||[0,-.9])[1]}ferramenta(fer,x,y,g,esp);if(a.d!==1)dedos(x,y)}
 function carga(a){var r=RT.get(a);if(!r||!r.c)return;var k=Object.keys(r.c)[0],y=a.y-92+Math.sin(clock*9)*2;icon(k,a.x-18,y+4,36)}
@@ -241,7 +241,7 @@ GENTE95.mapa=function(add){if(!P.vila95)return;V().s.forEach(function(s){if(s.me
 
 /* ---------- painel da Comunidade ---------- */
 function quadro(x,y,w,h,c,f){box(x,y,w,h,'#0b0f18');box(x+3,y+3,w-6,h-6,c);box(x+8,y+8,w-16,h-16,f)}
-function painel(aba,volta){var S={cheia:1,f:'t0',aba:aba==='arm'?1:0,pg:0,sel:null,modo:0,els:[],back:volta||close_};
+function painel(aba,volta){var S={cheia:1,f:'t0',aba:aba==='arm'?1:aba==='bichos'?2:0,pg:0,sel:null,modo:0,els:[],back:volta||close_};
 function el(id,x,y,w,h,fn){S.els.push({id:id,x:x,y:y,w:w,h:h,fn:fn})}
 function botao(id,t,x,y,w,h,on,fn,ico){el(id,x,y,w,h,fn);var f=S.f===id;quadro(x,y,w,h,f?'#ffd23f':on?'#c9a86a':'#4a4436',f?'#ffd23f':on?'#2f4a35':'#1b2231');if(ico)icon(ico,x+16,y+h/2-24,48);texto(t,x+w/2+(ico?26:0),y+h/2+12,32,f?'#161616':on?'#fff4d6':'#8b8f9a','center',w-(ico?96:36))}
 function cartao(a,x,y,w,h,k){var f=S.f===k,p=PROF95[a.role],fome=!comeu(a);el(k,x,y,w,h,function(){if(a.sob)falar(a);else escolher(a,function(){painel('',volta)})});quadro(x,y,w,h,f?'#ffd23f':fome?'#e0504a':'#6d5a3c',f?'#33406a':'#1d2738');retrato(a,x+18,y+18,128);
@@ -249,15 +249,16 @@ texto(GENTE95.nome(a),x+164,y+54,38,'#fff4d6',null,w-184);if(p)icon('prof_'+a.ro
 texto(situacao(a),x+164,y+138,24,fome?'#ff9a8a':'#cfe0f5',null,w-184);texto(a.sob?a.casa!=null?'Tem casa':'Dorme na praça':'Morador da história',x+18,y+182,24,a.sob&&a.casa==null?'#ffc46a':'#9fb0c4',null,w-40);if(a.bom&&!fome)texto('Bem alimentado',x+w-20,y+182,24,'#8fe07a','right',w*.5)}
 function num(x,t,v,c){panel(x,176,404,84);texto(t,x+24,230,28,'#cfe0f5',null,240);text(String(v),x+380,232,38,c||'#ffd23f','right')}
 S.draw=function(){var v=V(),m=moradores(),i;S.els=[];box(0,0,1920,1080,'rgba(6,10,18,.82)');panel(96,30,1728,1020);texto('Comunidade',140,106,50,'#ffd23f',null,330);
-['Moradores','Armazém'].forEach(function(t,n){var on=S.aba===n,x=500+n*330;el('t'+n,x,54,310,84,function(){S.aba=n;S.f='t'+n;S.sel=null});quadro(x,54,310,84,S.f==='t'+n?'#ffd23f':'#c9a86a',on?'#3d4a2c':'#1b2231');texto(t,x+155,107,34,on?'#ffe9b0':'#a9b4c8','center')});
+['Moradores','Armazém','Animais'].forEach(function(t,n){var on=S.aba===n,x=500+n*330;el('t'+n,x,54,310,84,function(){S.aba=n;S.pg=0;S.f='t'+n;S.sel=null});quadro(x,54,310,84,S.f==='t'+n?'#ffd23f':'#c9a86a',on?'#3d4a2c':'#1b2231');texto(t,x+155,107,34,on?'#ffe9b0':'#a9b4c8','center')});
 el('x',1580,54,200,84,S.back);quadro(1580,54,200,84,S.f==='x'?'#ffd23f':'#c9a86a',S.f==='x'?'#ffd23f':'#5a2620');texto('Fechar',1680,107,34,S.f==='x'?'#161616':'#fff4d6','center');
-if(!S.aba){num(130,'Moradores',m.length);num(548,'Camas livres',vagas(),vagas()?'#8fe07a':'#ffc46a');num(966,'Refeições',est('comida')+est('ensopado'),est('comida')+est('ensopado')>=m.length?'#8fe07a':'#ff8a7a');num(1384,'Obras',obras().length);
+if(!S.aba){num(130,'Moradores',m.length);num(548,'Camas livres',vagas(),vagas()?'#8fe07a':'#ffc46a');var ref=est('comida')+est('ensopado')+est('ovo')+est('leite');num(966,'Refeições',ref,ref>=m.length?'#8fe07a':'#ff8a7a');num(1384,'Obras',obras().length);
 if(!m.length){texto('Ninguém mora na vila ainda.',960,450,40,'#fff4d6','center');quebra('Procure sobreviventes pelo mundo, ajude e convide. O quadro de avisos da praça e o botão abaixo dizem para que lado ir.',30,1200).forEach(function(l,n){text(l,960,510+n*42,30,'#cfe0f5','center')})}
 var np=Math.max(1,Math.ceil(m.length/6));S.pg=Math.min(S.pg,np-1);m.slice(S.pg*6,S.pg*6+6).forEach(function(a,n){cartao(a,130+n%3*560,286+(n/3|0)*224,540,206,'m'+n)});
 if(np>1){botao('pa','◀',130,758,200,76,S.pg>0,function(){S.pg=Math.max(0,S.pg-1)});text((S.pg+1)+' / '+np,960,806,32,'#cfe0f5','center');botao('pp','▶',1590,758,200,76,S.pg<np-1,function(){S.pg=Math.min(np-1,S.pg+1)})}
 botao('ob','Erguer moradia',130,900,540,110,canPay(BUILD.moradia[1])&&!P.cv,function(){if(P.cv)return toast('Saia primeiro: a obra é ao ar livre');if(!canPay(BUILD.moradia[1]))return toast('Precisa de '+cost(BUILD.moradia[1]));close_();placing='moradia';toast('Escolha o lugar e confirme')},'prof_construtor');
 botao('pi','Onde procurar',690,900,540,110,GENTE95.pistas().length>0,function(){var l=GENTE95.pistas(VILA85.rumo);if(!l.length)return toast('Nenhum sinal de gente por enquanto');v.pista=1;open_('Sinais de gente',[{label:'Voltar',fn:function(){painel('',volta)}}],l.join('\n')+'\n\nOs lugares agora aparecem no mapa.',1,function(){painel('',volta)})});
 botao('aj','Como funciona',1250,900,540,110,true,function(){open_('Vila viva',[{label:'Voltar',fn:function(){painel('',volta)}}],'Todo dia, às 6h, cada morador come 1 comida ou 1 ensopado do armazém.\nQuem comeu trabalha das 7h às 17h e leva tudo para o armazém da praça.\nQuem leva jeito (★) ou come ensopado trabalha mais rápido.\nQuem não tem cama dorme na praça. Cada moradia tem 2 camas.\nO guarda faz a ronda também à noite.',1,function(){painel('',volta)})});return}
+if(S.aba===2)return ANIMAIS96.aba(S,{el:el,botao:botao,quadro:quadro,num:num},volta);
 /* armazém */
 var fonte={};if(S.modo)P.inv.forEach(function(s){if(s&&!MAXD[s.id]&&CAT[s.id]!==6)fonte[s.id]=(fonte[s.id]||0)+s.n});else for(var k in v.est)if(v.est[k]>0)fonte[k]=v.est[k];var ks=Object.keys(fonte);
 botao('m0','Retirar do armazém',130,172,540,84,!S.modo,function(){S.modo=0;S.sel=null});botao('m1','Guardar da mochila',690,172,540,84,!!S.modo,function(){S.modo=1;S.sel=null});texto(perto()?'Você está perto do armazém':'Longe: só dá para olhar',1790,226,28,perto()?'#8fe07a':'#ffc46a','right',520);

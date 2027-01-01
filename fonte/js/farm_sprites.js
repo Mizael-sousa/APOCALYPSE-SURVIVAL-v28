@@ -10,7 +10,6 @@ var da=drawAnimal;drawAnimal=function(a){var d=A[a.k];if(!d||!ok(a.k))return da(
 var c=d[0],s=c*d[1],n=Math.floor(clock*(a.mv?6:2)),f=a.mv?n%4:n%2,row=a.d>0?1:0;
 shadow(a.x,a.y+18,s*.28);X.save();X.translate(Math.round(a.x),Math.round(a.y+24-s));X.drawImage(F[a.k],f*c,row*c,c,c,-s/2,0,s,s);X.restore();
 if(a.p&&G.time>=a.p)text('!',a.x,a.y+10-s*.7,34,'#ffd23f','center')};
-var au=animalUse;animalUse=function(a){if(a.k==='boi'||a.k==='pintinho')return toast(AK[a.k][0]+' está feliz');au(a)};
 /* bichos extras de cada abrigo (vale também para abrigos já construídos) */
 function extras(){if(!P.an)return;P.an.slice().forEach(function(a){if(a.h==null)return;var l=a.k==='vaca'?['boi']:a.k==='galinha'?['galinhaR','pintinho']:[];
 l.forEach(function(k){if(!P.an.some(function(b){return b.h===a.h&&b.k===k})){var b=mk(k,a.x,a.y);b.h=a.h;P.an.push(b)}})})}
@@ -22,15 +21,7 @@ X.drawImage(i,q.x+32-w/2,q.oy+62-h,w,h);return true};
 var th=thumb;thumb=function(k,x,y,w){if(!O[k]||!ok(k))return th(k,x,y,w);var i=F[k],e=Math.min(w/i.width,w*1.2/i.height);X.drawImage(i,x+(w-i.width*e)/2,y+(w*1.2-i.height*e)/2,i.width*e,i.height*e)};
 })();
 
-/* animais de criação ficam na frente da própria casa */
 (function(){
-var POS={vaca:[-52,44],boi:[52,44],galinha:[-48,36],galinhaR:[48,36],pintinho:[0,62]};
-var st=step;step=function(a,dt){var p=POS[a.k],o=a.h!=null&&W.o[a.h];if(!p||!o)return st(a,dt);
-var hx=a.h%N*T+32+p[0],hy=(a.h/N|0)*T+62+p[1],dx=hx-a.x,dy=hy-a.y,d=Math.hypot(dx,dy);
-if(d>200||a.y<hy-50){a.x=hx;a.y=hy;a.mv=false;return}
-if((a.t-=dt)<0){a.t=2+Math.random()*3;a.w=Math.random()<.6?null:Math.random()*6.28}
-var vx=0,vy=0;if(d>26){vx=dx/d*16;vy=dy/d*16}else if(a.w!=null){vx=Math.cos(a.w)*9;vy=Math.sin(a.w)*9}
-var ox=a.x,oy=a.y;if(vx||vy)moveBody(a,vx*dt,vy*dt);a.mv=Math.hypot(a.x-ox,a.y-oy)>.05;a.vel=16;if(Math.abs(vx)>4)a.d=vx>0?1:-1};
 /* café: recupera energia */
 IT.cafe='Café';CAT.cafe=2;DESC.cafe='Recupera 60 de energia.';REC.push(['cafe',{agua:1,comida:1}]);
 var ic=icon;icon=function(id,x,y,s){if(id!=='cafe')return ic(id,x,y,s);var u=s/16;

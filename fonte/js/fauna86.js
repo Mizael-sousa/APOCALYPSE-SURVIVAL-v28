@@ -5,9 +5,9 @@ Só existe no mundo (wild) quem está perto do jogador; longe, fica guardado na 
 var FAUNA86={};
 (function(){
 /* espécie: quantos, raio do território, distância mínima entre iguais, dias para renascer, chance de par */
-var ESP={urso:[4,7,17,3,0],veado:[7,8,11,2,.3],javali:[6,6,12,2,0],coelho:[5,6,10,1,.3],ovelha:[3,6,10,2,.5],cabra:[3,6,10,2,.4],porco:[4,6,10,2,0],boi:[2,6,10,3,0],ave:[4,6,8,1,.4]};
+var ESP={urso:[4,7,17,3,0],veado:[7,8,11,2,.3],javali:[6,6,12,2,0],coelho:[5,6,10,1,.3],ovelha:[3,6,10,2,.5],cabra:[3,6,10,2,.4],porco:[4,6,10,2,0],boi:[2,6,10,3,0],galinha:[4,5,9,1,.6],vaca:[2,6,12,3,.3],ave:[4,6,8,1,.4]};
 var GRANDE={urso:1,veado:1,javali:1};/* não ficam juntas no mesmo ponto */
-var NATURAL={arvore:1,arbusto:1,pedra:1,rocha:1,veio:1,caverna:1},PERTO=1300,DORME=1390,VIVOS={},dono=new WeakMap(),mapa=null,t=0,espera=1.5;
+var NATURAL={arvore:1,arbusto:1,pedra:1,rocha:1,veio:1,caverna:1},PERTO=1300,DORME=1390,VIVOS={},dono=new WeakMap(),mapa=null,t=0,espera=1.5,feita=0;
 function livre(i){return !VILA85.solido(i)}
 /* leitura do mapa: árvores e arbustos em volta, construções, água e o que dá para alcançar a pé */
 function soma(f){var s=new Int32Array((N+1)*(N+1)),x,y;for(y=0;y<N;y++)for(x=0;x<N;x++)s[(y+1)*(N+1)+x+1]=(f(y*N+x)?1:0)+s[y*(N+1)+x+1]+s[(y+1)*(N+1)+x]-s[y*(N+1)+x];
@@ -27,6 +27,7 @@ if(k==='veado')return y>=22&&a>=2&&a<=6&&mapa.liv(x,y,3)>=34&&mapa.arv(x,y,6)>=2
 if(k==='javali')return y>=22&&(a>=6||a>=4&&mapa.arb(x,y,2)>0)&&mapa.arb(x,y,3)>0;/* mata com arbustos */
 if(k==='coelho')return y>=22&&a<=5&&mapa.arb(x,y,4)>0;/* campo com arbustos */
 if(k==='ovelha'||k==='cabra')return r==='Montanhas';
+if(k==='galinha'||k==='vaca')return y>=22&&a<=5&&(r==='Floresta'||r==='Casas abandonadas'||r==='Acampamento');/* fugiram das fazendas */
 if(k==='ave')return y>=22&&mapa.agua(x,y,3)>0;/* beira da água */
 return r==='Acampamento'||k==='porco'&&r==='Ruínas'}
 FAUNA86.serve=function(k,i){mapa=mapa||ler();return serve(k,i%N,i/N|0)};
@@ -38,6 +39,8 @@ function criar(){mapa=ler();var r=rng((W.seed||1)+860),l=[],k,n,i;
 for(k in ESP)for(n=0;n<ESP[k][0];n++){i=escolhe(k,l,r);if(i<0)break;novo(l,k,i);
 if(r()<ESP[k][4]){var v=[2,-2,2*N,-2*N,2*N+2,-2*N-2].filter(function(d){return mapa.pe[i+d]&&serve(k,(i+d)%N,(i+d)/N|0)});if(v.length)novo(l,k,i+v[r()*v.length|0])}}
 return l}
+/* espécies que chegaram depois de o jogo ter sido salvo */
+function completa(){var l=P.fauna;Object.keys(ESP).forEach(function(k){if(l.some(function(f){return f.k===k}))return;if(!mapa)mapa=ler();for(var n=0;n<ESP[k][0];n++){var i=escolhe(k,l,Math.random,function(i){return longe(i)<700});if(i<0)break;novo(l,k,i)}})}
 function novo(l,k,i){l.push({k:k,i:i,x:(i%N+.5)*T,y:((i/N|0)+.5)*T,hp:0,volta:0})}
 /* o corpo inteiro cabe aqui, sem encostar em outro animal, no jogador ou num morador? */
 function cabe(x,y,jaEra){var m=jaEra?34:80;/* quem já estava ali só muda se ficou preso */if([[-1,-1],[1,-1],[-1,1],[1,1]].some(function(c){var h=jaEra?19:21;return blocked(x+c[0]*h,y+c[1]*h,1)})||!jaEra&&naPedra(x,y).length||inside({x:x,y:y}))return false;
@@ -52,7 +55,7 @@ function guarda(){if(!P.fauna)return;for(var n in VIVOS){var a=VIVOS[n],f=P.faun
 if(a.morto!==undefined||a.criado){f.volta=G.time+1440*ESP[f.k][3]*(.8+Math.random()*.5);f.hp=0;delete f.conf;delete VIVOS[n];continue}
 f.x=Math.round(a.x);f.y=Math.round(a.y);f.hp=a.hp>0?a.hp:0;if(a.conf)f.conf=a.conf;if(wild.indexOf(a)<0)delete VIVOS[n]}}
 function longe(i){return Math.hypot((i%N+.5)*T-P.x,((i/N|0)+.5)*T-P.y)}
-function cuida(){if(P.cv||!P.an||!P.npc)return;if(!P.fauna){if(!P.vila85||espera>0)return;/* só depois de a vila e as decorações estarem no lugar */P.fauna=criar()}wild=wild.filter(function(a){return !dono.has(a)||Math.hypot(a.x-P.x,a.y-P.y)<DORME});/* longe da tela: fica só na lista, sem animal congelado no mapa */
+function cuida(){if(P.cv||!P.an||!P.npc)return;if(!P.fauna){if(!P.vila85||espera>0)return;/* só depois de a vila e as decorações estarem no lugar */P.fauna=criar()}if(!feita&&!(espera>0)){feita=1;completa()}wild=wild.filter(function(a){return !dono.has(a)||Math.hypot(a.x-P.x,a.y-P.y)<DORME});/* longe da tela: fica só na lista, sem animal congelado no mapa */
 guarda();mapa=null;
 P.fauna.forEach(function(f,n){if(VIVOS[n])return;
 if(f.volta){if(G.time<f.volta)return;if(!mapa)mapa=ler();/* renasce em outro ponto do habitat, fora da vista */
@@ -61,7 +64,7 @@ f.i=i;f.x=(i%N+.5)*T;f.y=((i/N|0)+.5)*T;f.volta=0;return}
 if(Math.hypot(f.x-P.x,f.y-P.y)<PERTO)acorda(f,n)})}
 var up=updatePlayer;updatePlayer=function(dt){up(dt);if(espera>0)espera-=dt;if((t-=dt)<0){t=.5;cuida()}};
 var sv=saveGame;saveGame=function(auto){guarda();return sv(auto)};
-var mg=migrate;migrate=function(){mg();VIVOS={};mapa=null;t=0;espera=1.5;if(P.fauna&&!Array.isArray(P.fauna))delete P.fauna;if(P.fauna)P.fauna=P.fauna.filter(function(f){return f&&ESP[f.k]&&f.i>=0&&f.i<N*N})};
+var mg=migrate;migrate=function(){mg();VIVOS={};mapa=null;t=0;espera=1.5;feita=0;if(P.fauna&&!Array.isArray(P.fauna))delete P.fauna;if(P.fauna)P.fauna=P.fauna.filter(function(f){return f&&ESP[f.k]&&f.i>=0&&f.i<N*N})};
 /* passeio dentro do território: ao chegar na borda volta para casa; em perseguição desiste quando se afasta demais */
 var st=step;step=function(a,dt){var f=dono.get(a);if(!f||P.an.indexOf(a)>=0)return st(a,dt);
 var r=ESP[f.k][1]*T,hx=(f.i%N+.5)*T-a.x,hy=((f.i/N|0)+.5)*T-a.y,d=Math.hypot(hx,hy)||1,ox=a.x,oy=a.y,ave=a.k==='ave';

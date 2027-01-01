@@ -11,10 +11,7 @@ var aMig=migrate;migrate=function(){aMig();if(!P.an){P.an=[];var p=spot(P.x+4*T,
 function near(){var fx=P.x+P.dx*44,fy=P.y+P.dy*44;return P.an.concat(wild).filter(function(a){return Math.hypot(a.x-fx,a.y-fy)<52})[0]}
 function animalUse(a){var K=AK[a.k];
 if(a.k==='cao'){if(!a.tame){if(!count('comida'))return toast('Cão sem dono: ofereça comida');take('comida',1);a.tame=1;saveGame();return toast('O cão agora segue você!')}a.stay=!a.stay;return toast(a.stay?'Cão: ficar':'Cão: seguir')}
-if(!K[4])return toast(K[0]+' selvagem');
-if(a.p&&G.time>=a.p){if(!give(K[4],K[5]))return;a.p=0;beep(700,.15);return toast((a.k==='vaca'?'Leite coletado':'Ovo coletado')+': +'+K[5]+' comida')}
-if(G.time>=a.fed){if(!count('comida'))return toast('Precisa de comida para alimentar');take('comida',1);a.fed=G.time+K[6];a.p=G.time+K[6]*.75;return toast(K[0]+' alimentada')}
-toast(K[0]+' satisfeita. Volte mais tarde')}
+toast(K[0]+' selvagem')}/* os outros: animais96.js */
 var aInt=interact;interact=function(){if(P.sit==null){var a=near();if(a){SOM85.falar(a,1);return animalUse(a)}}aInt()};
 function step(a,dt){var K=AK[a.k],dx=P.x-a.x,dy=P.y-a.y,d=Math.hypot(dx,dy)||1,vx=0,vy=0,v=K[2];
 if(a.k==='cao'&&a.tame&&!a.stay){if(d>900){var p=spot(P.x,P.y);a.x=p.x;a.y=p.y}else if(d>100){vx=dx/d*(d>300?330:200);vy=dy/d*(d>300?330:200)}}
@@ -22,7 +19,7 @@ else if((a.k==='coelho'||a.k==='ave')&&d<220){vx=-dx/d*v;vy=-dy/d*v}
 else{if((a.t-=dt)<0){a.t=1+Math.random()*3;a.w=Math.random()<.5?null:Math.random()*6.28}if(a.w!=null){vx=Math.cos(a.w)*v*.25;vy=Math.sin(a.w)*v*.25}}
 var ox=a.x,oy=a.y;if(a.k==='ave'&&d<220){a.x+=vx*dt;a.y+=vy*dt}else if(vx||vy)moveBody(a,vx*dt,vy*dt);if(Math.hypot(a.x-ox,a.y-oy)>.1)a.mvT=.25;else a.mvT=(a.mvT||0)-dt;a.mv=a.mvT>0;a.vel=Math.hypot(vx,vy);a.dT=(a.dT||0)-dt;if(Math.abs(vx)>2&&a.dT<=0){var nd=vx>0?1:-1;if(nd!==a.d){a.d=nd;a.dT=.3}}}
 var aUpd=updatePlayer;updatePlayer=function(dt){aUpd(dt);
-P.an=P.an.filter(function(a){return a.h===undefined||W.o[a.h]&&(W.o[a.h].t==='galinheiro'||W.o[a.h].t==='curral')});
+P.an=P.an.filter(function(a){/* abrigo demolido: o conquistado (animais96.js) fica solto ali perto */if(a.dom&&a.h!=null&&!(W.o[a.h]&&(W.o[a.h].t==='galinheiro'||W.o[a.h].t==='curral'))){delete a.h;a.lar=[a.x|0,a.y|0]}return a.h===undefined||W.o[a.h]&&(W.o[a.h].t==='galinheiro'||W.o[a.h].t==='curral')});
 P.an.concat(wild).forEach(function(a){if(Math.hypot(a.x-P.x,a.y-P.y)<1400)step(a,dt)});
 if((wildT-=dt)<0){wildT=6;wild=wild.filter(function(a){return Math.hypot(a.x-P.x,a.y-P.y)<1600});nascer()}
 if((dogT-=dt)<0){dogT=12;var c=P.an.filter(function(a){return a.k==='cao'&&a.tame})[0];if(c){if(foes.some(function(e){return Math.hypot(e.x-c.x,e.y-c.y)<600})){beep(320,.15,'square');toast('Au! O cão sente perigo')}else{for(var i in W.o){var o=W.o[i];if(o.t==='caixa'){var cx=i%N*T-c.x,cy=(i/N|0)*T-c.y;if(Math.hypot(cx,cy)<900){toast('O cão farejou algo: '+(Math.abs(cx)>Math.abs(cy)?(cx>0?'leste':'oeste'):(cy>0?'sul':'norte')));break}}}}}}};

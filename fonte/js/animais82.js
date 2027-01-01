@@ -10,6 +10,7 @@ function img(u){var i=new Image();i.src=u;return i}
 for(var k in D){D[k][4]=img(D[k][4]);D[k][5]=img(D[k][5])}
 /* espécies novas: [nome, semente, velocidade, tamanho, comida, qtd, tempo, som] */
 AK.cabra=['Cabra',8,45,58,null,0,0,600];AK.urso=['Urso',9,38,84,null,0,0,110];AK.javali=['Javali',10,60,54,null,0,0,180];
+window.FOLHAS82=D;
 var fase=new WeakMap(),seq=0;
 var da=drawAnimal;drawAnimal=function(a){var s=D[a.k],im=s&&s[a.mv?5:4];
 if(!s||!im.complete||!im.width)return da(a);

@@ -1,6 +1,6 @@
 /* ===== v85: base compartilhada =====
    versão, recortes do atlas, sentar, caça e proteção de consumíveis. */
-var VERSAO='v95';
+var VERSAO='v96';
 var ATLAS=new Image();ATLAS.src='sprites/novo/atlas.png';
 /* desenha um recorte do atlas: n = nome, cx = centro, base = linha dos pés, e = escala */
 function atlas(n,cx,base,e,esp){var r=ATLAS85[n];if(!r||!ATLAS.width)return false;var w=r[2]*e,h=r[3]*e,s=X.imageSmoothingEnabled;X.imageSmoothingEnabled=false;
@@ -28,9 +28,9 @@ USO['dv_wooden-bench']=0;
 })();
 
 /* ----- caça: animais selvagens têm vida, fogem ou reagem e deixam carne e couro ----- */
-var ABATIDOS=[],HPA={coelho:8,cabra:25,ovelha:25,porco:28,veado:32,javali:38,boi:55,urso:80};
+var ABATIDOS=[],HPA={coelho:8,galinha:6,vaca:50,cabra:25,ovelha:25,porco:28,veado:32,javali:38,boi:55,urso:80};
 (function(){
-var LOOT={coelho:{comida:1,couro:1},cabra:{comida:2,couro:1},ovelha:{comida:2,tecido:1},porco:{comida:3},veado:{comida:3,couro:2},javali:{comida:3,couro:1},boi:{comida:5,couro:3},urso:{comida:5,couro:4}};
+var LOOT={galinha:{comida:1},vaca:{comida:5,couro:2},coelho:{comida:1,couro:1},cabra:{comida:2,couro:1},ovelha:{comida:2,tecido:1},porco:{comida:3},veado:{comida:3,couro:2},javali:{comida:3,couro:1},boi:{comida:5,couro:3},urso:{comida:5,couro:4}};
 function ferir(a,d,dx,dy){if(a.hp===undefined)a.hp=HPA[a.k];a.hp-=d;a.dor=.25;burst(a.x,a.y,'#c33');moveBody(a,dx*22,dy*22);
 if(a.k==='veado'||a.k==='urso'||a.k==='javali')a.mad=5;else a.medo=5;
 if(a.hp<=0){wild=wild.filter(function(b){return b!==a});a.morto=0;a.mv=false;ABATIDOS.push(a);P.stats.caca=(P.stats.caca||0)+1;ganhou(LOOT[a.k],'Caça: ')}}
