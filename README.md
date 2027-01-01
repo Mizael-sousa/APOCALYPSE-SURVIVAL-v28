@@ -31,18 +31,21 @@ Jogo de sobrevivência 2D feito para **TVs Samsung com Tizen**.
 ## 📺 Como instalar (com o Apps2Samsung)
 
 1. Na TV, abra **Apps**, digite `12345`, ative o **Developer Mode** e informe o IP do aparelho que vai instalar (computador ou celular Android). Reinicie a TV.
-2. Baixe o arquivo `ApocalypseSurvival-v28.wgt` deste repositório.
+2. Baixe o arquivo `ApocalypseSurvival-v93.wgt` deste repositório.
 3. Abra o [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), na mesma rede da TV, e selecione a sua TV.
 4. Escolha instalar um arquivo `.wgt` próprio (custom) e selecione o jogo.
 5. Toque em instalar. Se pedir, entre com sua conta Samsung para gerar o certificado.
 
 Requer Tizen 4.0 ou superior.
 
-## 📌 Versão atual: v28
+## 📌 Versão atual: Versão 4 (v93)
 
-- Minimapa otimizado, com menos travamentos
-- Nova animação de morte
-- Medidor de desempenho em Configurações
+- Fazenda renovada: canteiros com 9 covas, enxada, regador, foice e culturas novas
+- Vila com loja e moradores com rotina própria
+- Animais selvagens redesenhados, com perseguição melhorada
+- Chão e árvores mudam com as estações, com novas luzes e sons
+- Novo inimigo: saqueador
+- Novos modelos de casa e mapa atualizado
 
 ## 💚 Apoie o projeto
 
