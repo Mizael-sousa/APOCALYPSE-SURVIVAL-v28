@@ -85,3 +85,5 @@
 - v96: fauna86.js ganhou galinhas e vacas selvagens; completa() acrescenta espécies novas em jogos já salvos.
 - v97: hordas97.js cuida das hordas noturnas (P.h97). As criaturas da horda ficam em lista própria (L) e só entram em foes depois do motor comum, marcadas com h97. Andam pelo campo de distância até o armazém; construção do jogador custa mais do que dar a volta. Defesas: tabela D (nível em o.n, dano em o.v, salvos no próprio objeto). Sem o jogador por perto, a noite é decidida por forca() contra ameaca().
 - v97: a Oficina divide a largura das abas por abaW(); inimigo com vida maior que a da tabela usa e.max.
+- v98: cavernas98.js faz o cenário das cavernas (k 0 a 2, parte antiga intacta e parte nova ao sul) e das masmorras (k 10 a 12); masmorras98.js cuida da fauna e dos chefes. Cenário montado por visita numa tela (assar); sala secreta fica desenhada como rocha até ser aberta. P.cav98 guarda chefes, segredos, áreas raras e mapa visto. Veios voltam em 4 dias e a masmorra em 5.
+- v98: todo golpe forte de chefe passa por AREA (marca no chão antes do dano). Itens novos: ambar98, safira98, rubi98, nucleo98, cogumelo98 e três amuletos.

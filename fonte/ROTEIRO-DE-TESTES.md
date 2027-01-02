@@ -55,3 +55,8 @@
 52. v97: deixar uma criatura saquear o armazém: ela foge com a carga; derrotada, devolve. A horda leva no máximo 40%.
 53. v97: dormir, entrar em caverna ou ficar longe na noite da horda: de manhã sai o relatório.
 54. v97: salvar no meio do ataque e carregar: a onda recomeça. Desligar e ligar as hordas.
+55. v98: entrar nas 3 cavernas: visual próprio, nome na tela, mapinha que se revela, minérios (picareta, 3 golpes), cogumelos e baú da área rara.
+56. v98: achar a parede com poeira e quebrar com a picareta: sala secreta.
+57. v98: descer à masmorra, limpar as duas alas, puxar as alavancas, passar pelo portão.
+58. v98: chefes: apresentação, barra de vida, avisos no chão, fúria na metade da vida; pilares do Guardião; trilhos do Capataz. Baú dourado e escada para a superfície.
+59. v98: fabricar amuletos; salvar dentro da caverna e carregar; voltar depois de 5 dias e enfrentar o chefe de novo.

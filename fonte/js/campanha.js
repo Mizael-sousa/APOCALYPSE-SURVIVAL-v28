@@ -36,7 +36,7 @@ var C=[
 ['Segredos subterrâneos','Caio',{cristal:8,curativo:6},'Então eles sabiam do risco. Guarde esses papéis: ninguém deve repetir isso.',[
 ['A informação','Sei de um bunker antigo. Me tire do aperto e eu conto.',function(){return[ajudou(3)]}],
 ['Preparativos','Lá embaixo é escuro e tem coisa viva. Não desça de mãos vazias.',function(){return[g('Tocha',count('tocha'),1),g('Curativos',count('curativo'),3)]}],
-['A entrada','Procure um vilarejo destruído. A escotilha fica entre os escombros.',function(){return[g('Encontrar um vilarejo',P.villages.some(function(v){return v[2]}),1),g('Descer ao bunker',P.cv&&P.cv.k>=3,1)]}],
+['A entrada','Procure um vilarejo destruído. A escotilha fica entre os escombros.',function(){return[g('Encontrar um vilarejo',P.villages.some(function(v){return v[2]}),1),g('Descer ao bunker',P.cv&&(P.cv.k===3||P.cv.k===4),1)]}],
 ['O que aconteceu','Ligue a energia, ache a chave e abra o cofre.',function(){return[g('Abrir o cofre do bunker',S().cofre,1)]}],
 ['Os registros','Leia o que deixaram para trás: cada sala conta um pedaço.',function(){return[g('Registros encontrados',Object.keys(S().docs||{}).length,3)]}]]],
 ['Uma comunidade em construção','Todos',{ferro:20,pedra:60,madeira:80,espada:1},'Isto já não é um acampamento. É um lar, e foi você que começou.',[
@@ -52,7 +52,7 @@ if(s.e>=c[4].length){for(var k in c[2])P.over[k]=(P.over[k]||0)+c[2][k];s.c++;s.
 else info='“'+c[4][s.e][1]+'”';
 beep(880,.5);saveGame();say(c[1]+' · '+c[0],info,[])}
 var t=0,chk=checkQuests;checkQuests=function(dt){chk(dt);if((t-=dt)>0||P.hp<=0)return;t=.5;var s=S();
-if(P.cv){if(P.cv.k>=3&&!UI){var a=Object.keys(W.o).map(function(k){return W.o[k]});var on=a.some(function(o){return o.t==='gerador'&&o.open}),cof=a.some(function(o){return o.t==='cofre'&&o.open});if(cof)s.cofre=1;if(on&&!s.docs[0])doc(0);else if(on&&!a.some(function(o){return o.t==='rachada'})&&!s.docs[1])doc(1);else if(cof)doc(2)}}
+if(P.cv){if((P.cv.k===3||P.cv.k===4)&&!UI){var a=Object.keys(W.o).map(function(k){return W.o[k]});var on=a.some(function(o){return o.t==='gerador'&&o.open}),cof=a.some(function(o){return o.t==='cofre'&&o.open});if(cof)s.cofre=1;if(on&&!s.docs[0])doc(0);else if(on&&!a.some(function(o){return o.t==='rachada'})&&!s.docs[1])doc(1);else if(cof)doc(2)}}
 var e=atual();if(e&&(!P.mis||P.mis.on==='m')&&!e[3]&&!UI&&feito(e[2]()))avancar()};
 function painel(){var s=S(),c=C[s.c],e=atual(),l=[{label:'Voltar',fn:pauseMenu}];
 var txt=C.map(function(x,i){return(i<s.c?'✔ ':i===s.c?'▶ ':'• ')+(i+1)+'. '+x[0]}).join('\n');
