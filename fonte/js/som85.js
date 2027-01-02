@@ -36,8 +36,8 @@ function vol(g,v){if(g)g.gain.setTargetAtTime(CFG.sfx?v:0,AC.currentTime,.4)}
 function fonte(teste){var cx=P.x/T|0,cy=P.y/T|0,m=0;for(var b=-5;b<=5;b++)for(var a=-5;a<=5;a++){var x=cx+a,y=cy+b;if(x<0||y<0||x>=N||y>=N||!teste(y*N+x))continue;m=Math.max(m,perto((x+.5)*T,(y+.5)*T,360))}return m}
 var tA=3,tB=2,tF=0,an=animate;animate=function(dt){an(dt);if(!AC||AC.state!=='running'||!G.playing)return;
 if(ctx!==AC){ctx=AC;agua=laco('agua',700,.5);fogo=laco('fogo',500,.3);chuva=laco('chuva',1500,.25);vento=laco('vento',340,.8)}
-if((tF-=dt)<=0){tF=.5;/* dentro de casa a chuva chega abafada; na caverna não se ouve */var ab=!P.cv?1:P.cv.k>=100?.35:0,n=CLIMA94.nivel();vol(chuva,(n.chuva*.07+n.forte*.05)*ab);vol(vento,(n.forte*.2+n.neve*.05)*ab);vol(agua,P.cv?0:fonte(function(i){return W.g[i]===1})*.05);vol(fogo,fonte(function(i){var o=W.o[i];return o&&o.t==='fogueira'})*.16)}
-if(!P.cv&&(tB-=dt)<=0){if(isNight()){tB=1.2+Math.random()*2;grilo()}else{tB=3+Math.random()*6;if(season()!==3&&!wet())ave()}}
+if((tF-=dt)<=0){tF=.5;/* dentro de casa a chuva chega abafada; na caverna não se ouve */var ab=!P.cv?1:P.cv.k>=100?.35:0,n=CLIMA94.nivel();vol(chuva,(n.chuva*.07+n.forte*.05)*ab);vol(vento,window.BIO105&&BIO105.em()?BIO105.vento():(n.forte*.2+n.neve*.05)*ab);vol(agua,P.cv?0:fonte(function(i){return W.g[i]===1})*.05);vol(fogo,fonte(function(i){var o=W.o[i];return o&&o.t==='fogueira'})*.16)}
+if((!P.cv||window.BIO105&&BIO105.em()&&/[023]/.test(P.cv.k-20))&&(tB-=dt)<=0){if(isNight()){tB=1.2+Math.random()*2;grilo()}else{tB=3+Math.random()*6;if(season()!==3&&!wet())ave()}}
 if(!P.cv&&(tA-=dt)<=0){tA=3+Math.random()*5;var l=P.an.concat(wild).filter(function(a){return VOZ[a.k]&&Math.hypot(a.x-P.x,a.y-P.y)<480});if(l.length)falar(l[Math.random()*l.length|0])}};
 /* o som para junto com o jogo */
 var ps=frameStep;frameStep=function(ts){ps(ts);if(ctx&&(UI||!G.playing||mapOpen)){[agua,fogo,chuva,vento].forEach(function(g){vol(g,0)});tF=0}};

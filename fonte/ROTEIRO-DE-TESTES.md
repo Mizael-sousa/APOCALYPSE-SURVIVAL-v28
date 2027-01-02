@@ -91,3 +91,11 @@
 88. v104: salvar com a carroça parada e voltar: mesmo mercador e mesmo estoque; moedas e corações continuam.
 89. v104: sino, mapa do tesouro (cavar 3 vezes), pergaminho, pedra de amolar e amuleto fazem o que dizem.
 90. v104: os seis enfeites exclusivos podem ser colocados; cata-vento gira, gato acena, caixa de música toca.
+
+91. v105: os cinco portais existem e são alcançáveis em partida nova e antiga; nenhuma construção do jogador some.
+92. v105: em cada bioma, colher, cortar, minerar, abrir baú, ler a página e examinar os três lugares.
+93. v105: guardião acorda perto da relíquia, usa mordida, área, tiro e investida; a relíquia só sai depois dele; as cinco dão a Estrela do Explorador.
+94. v105: frio, calor, lama, gelo liso e barris fazem efeito; casaco, cantil e botas protegem.
+95. v105: salvar dentro do bioma e recarregar: volta na trilha com itens e progresso; morrer recarrega o último salvamento.
+96. v105: animais e inimigos não entram em blocos; animais fogem, aceitam comida uma vez por dia e dão presente.
+97. v105: Expedições e mapa do bioma por toque e por setas; andar sem engasgo nos cinco biomas.

@@ -46,7 +46,7 @@ foes=foes.filter(function(e){var dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;e.
 parts=parts.filter(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;return(p.l-=dt)>0})};
 var cCheck=checkQuests;/* dentro de casa (k>=100) as missões continuam valendo; em cavernas só as entregas pendentes */
 checkQuests=function(dt){if(!P.cv||P.cv.k>=100)cCheck(dt);else if(P.hp>0)deliver()};
-var cDraw=drawWorld;drawWorld=function(ts){composeC();if(!P.cv)return cDraw(ts);var z=CFG.zoom||1.25,F=window.FOCO98&&FOCO98()||P,cx=Math.round(F.x-960/z),cy=Math.round(F.y-540/z),list=[],lights=[[P.x,P.y,count('lanterna')?430:P.eq==='tocha'?330:200,count('lanterna')||P.eq==='tocha'?.35:0]];
+var cDraw=drawWorld;drawWorld=function(ts){composeC();if(!P.cv)return cDraw(ts);if(window.BIO105&&BIO105.em())return BIO105.desenha(ts);var z=CFG.zoom||1.25,F=window.FOCO98&&FOCO98()||P,cx=Math.round(F.x-960/z),cy=Math.round(F.y-540/z),list=[],lights=[[P.x,P.y,count('lanterna')?430:P.eq==='tocha'?330:200,count('lanterna')||P.eq==='tocha'?.35:0]];
 LUZES=lights;box(0,0,1920,1080,'#0c0912');X.save();X.scale(z,z);X.translate(-cx,-cy);
 for(var y=Math.max(0,cy/T|0);y<(cy+1080/z)/T+1;y++)for(var x=Math.max(0,cx/T|0);x<(cx+1920/z)/T+1;x++){var i=y*N+x,o=W.o[i],wall=W.g[i]===1;if(!(window.tileCaverna&&tileCaverna(x,y,wall,lights)))X.drawImage(CV,(wall?(W.g[i+N]===2?3:2):(x*7+y*3)%2)*32,64,32,32,x*T,y*T,T,T);if(window.chaoCaverna)chaoCaverna(i,x,y,lights);if(o)list.push({y:o.t==='pedra'?y*T+38+(((typeof hsh==='function'?hsh(x,y):0)>>>8)%7)-3:o.t==='portao'?y*T+(o.open?8:36):y*T+60,o:o,x:x*T,oy:y*T})}
 foes.forEach(function(e){var dx=P.x-e.x,dy=P.y-e.y;e.d=dirOf(dx,dy);list.push({y:e.y+20,e:e})});list.push({y:P.y+20,p:1});corpses.forEach(function(c){list.push({y:c.y-1e5,c:c})});

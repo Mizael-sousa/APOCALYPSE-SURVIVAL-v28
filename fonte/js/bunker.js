@@ -20,7 +20,7 @@ if(o.t==='rachada'){if(!Object.keys(W.o).some(function(k){return W.o[k].t==='ger
 if(o.t==='cofre'){if(o.open)return toast('Caixa vazia');if(!count('chave'))return toast('Trancada. A chave está na sala leste.');take('chave',1);o.open=true;setObj(i,o);loot(count('colete')||P.over.colete?{ferro:10,curativo:5}:{colete:1,ferro:6});return saveGame()}
 bInt()};
 var bSpawn=0;
-var bEn=updateEnemies;updateEnemies=function(dt){if(!P.cv||P.cv.k<3)return bEn(dt);
+var bEn=updateEnemies;updateEnemies=function(dt){if(!P.cv||P.cv.k<3)return bEn(dt);if(window.BIO105&&BIO105.em())return BIO105.inimigos(dt);
 if((bSpawn-=dt)<0&&foes.length<4){bSpawn=8;var i=W.sp[Math.random()*W.sp.length|0],x=(i%N+.5)*T,y=((i/N|0)+.5)*T,k=Math.random()<.6?'zumbi':'rapido';if(Math.hypot(x-P.x,y-P.y)>400)foes.push({x:x,y:y,k:k,hp:KIND[k][0],c:1,w:0})}
 foes=foes.filter(function(e){var dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1,K=KIND[e.k];e.c-=dt;if(d<360){if(d>50)moveBody(e,dx/d*K[1]*dt,dy/d*K[1]*dt);else if(e.c<0){e.c=1.3;P.hp-=K[2];beep(90,.2,'sawtooth')}}if(e.hp<=0)corpses.push({k:e.k,x:e.x,y:e.y,d:e.d||0,t:0});return e.hp>0});
 parts=parts.filter(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=400*dt;return(p.l-=dt)>0})};

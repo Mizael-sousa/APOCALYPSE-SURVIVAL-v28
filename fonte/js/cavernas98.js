@@ -200,5 +200,5 @@ function faixa(){var q=Math.min(1,TIT.t*2.5,(3.2-TIT.t)*2);X.save();if(TIT.f)X.t
 /* ---------- registro ---------- */
 function linhas(){var s=S();return TEMA.map(function(t,k){var c=s.ch[10+k];return t.n+': '+(s.raro[k]?'achou '+t.raro:'área rara por achar')+', '+(s.seg[k]?'sala secreta aberta':'sala secreta escondida')+'.\n'+t.m+': '+(c&&c.v?'chefe vencido '+c.v+(c.v>1?' vezes':' vez')+(day()-c.d<5?', volta em '+(5-day()+c.d)+(5-day()+c.d>1?' dias':' dia'):', já voltou'):s.ent[10+k]!=null?'chefe à espera':'ainda não explorado')})}
 var sp=startPlay;startPlay=function(){ONDE=null;VIS=null;TIT=null;sp()};
-CAV98={TEMA:TEMA,S:S,nossa:nossa,masm:masm,tema:tema,pix:pix,por:por,memo:memo,halo:halo,id:id,dentro:dentro,titulo:titulo,premio:premio,linhas:linhas,alavancas:alavancas,trocar:trocar,cristais:cristais,carrinho:carrinho,escada:escada,sujar:function(){ONDE=null},assar:assar,NOVA:NOVA};
+CAV98={bau:bau,pedra:pedra,lajes:lajes,faixa:function(){if(TIT&&!UI)faixa()},TEMA:TEMA,S:S,nossa:nossa,masm:masm,tema:tema,pix:pix,por:por,memo:memo,halo:halo,id:id,dentro:dentro,titulo:titulo,premio:premio,linhas:linhas,alavancas:alavancas,trocar:trocar,cristais:cristais,carrinho:carrinho,escada:escada,sujar:function(){ONDE=null},assar:assar,NOVA:NOVA};
 })();

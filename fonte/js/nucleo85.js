@@ -1,6 +1,6 @@
 /* ===== v85: base compartilhada =====
    versão, recortes do atlas, sentar, caça e proteção de consumíveis. */
-var VERSAO='v104';
+var VERSAO='v105';
 var ATLAS=new Image();ATLAS.src='sprites/novo/atlas.png';
 /* desenha um recorte do atlas: n = nome, cx = centro, base = linha dos pés, e = escala */
 function atlas(n,cx,base,e,esp){var r=ATLAS85[n];if(!r||!ATLAS.width)return false;var w=r[2]*e,h=r[3]*e,s=X.imageSmoothingEnabled;X.imageSmoothingEnabled=false;

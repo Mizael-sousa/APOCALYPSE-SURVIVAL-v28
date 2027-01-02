@@ -128,7 +128,7 @@ var th=thumb;thumb=function(k,x,y,w){if(k!=='pier103')return th(k,x,y,w);var g=w
 /* ---------- água, píer e barco ---------- */
 function pier(i){return !P.cv&&P.pesca&&P.pesca.p[i]}
 function agua(i){if(W.g[i]!==1||i<0||i>=N*N)return false;if(P.cv)return P.cv.k<100&&!!(W.liq&&W.liq[i]);return !P.pesca||!P.pesca.p[i]&&!W.o[i]}
-function zona(i){if(P.cv)return P.cv.k%10===2?'lava':'gruta';var x=i%N,y=i/N|0;return Math.hypot(x-24,y-68)<9.5?'lago':y<22?'serra':'rio'}
+function zona(i){if(window.BIO105&&BIO105.em())return BIO105.zona();if(P.cv)return P.cv.k%10===2?'lava':'gruta';var x=i%N,y=i/N|0;return Math.hypot(x-24,y-68)<9.5?'lago':y<22?'serra':'rio'}
 function funda(i){for(var b=-3;b<4;b++)for(var a=-3;a<4;a++)if(a*a+b*b<10&&W.g[i+b*N+a]!==1)return false;return true}
 var REMO=0,bl=blocked;blocked=function(x,y,sp){var i=Math.floor(y/T)*N+Math.floor(x/T);if(REMO)return !agua(i);if(W.g[i]===1&&pier(i)){var o=W.o[i];return !!(o&&SOLID[o.t]&&!o.open)}return bl(x,y,sp)};
 var pa=passa;passa=function(j){if(W.g[j]===1&&pier(j)){var o=W.o[j];return !(o&&SOLID[o.t]&&!o.open)}return pa(j)};
