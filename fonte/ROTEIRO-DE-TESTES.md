@@ -60,3 +60,9 @@
 57. v98: descer à masmorra, limpar as duas alas, puxar as alavancas, passar pelo portão.
 58. v98: chefes: apresentação, barra de vida, avisos no chão, fúria na metade da vida; pilares do Guardião; trilhos do Capataz. Baú dourado e escada para a superfície.
 59. v98: fabricar amuletos; salvar dentro da caverna e carregar; voltar depois de 5 dias e enfrentar o chefe de novo.
+60. v99: Oficina, aba Máquinas: construir fornalha e serraria (fora e dentro de casa); máquina acima do nível aparece trancada.
+61. v99: fundir, sair, dormir, voltar e recolher; não deixa demolir com material dentro; melhorar até o nível 3.
+62. v99: bigorna: evoluir cada ferramenta (cor, golpes, dano, duração, água do regador) e forjar besta, martelo, elmo e peitoral.
+63. v99: besta: gasta flecha, respeita parede, dá prêmio, derruba os pilares do Guardião.
+64. v99: armadura, colete e amuleto de safira reduzem dano de zumbis comuns; poções e tempo na tela.
+65. v99: salvar e carregar com máquina trabalhando; jogo antigo começa com nível pelo que já fabricou.

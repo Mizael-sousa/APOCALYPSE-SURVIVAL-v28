@@ -56,6 +56,7 @@ if(id.slice(0,2)==='s_'&&PLANTA85[id.slice(2)]){/* saquinho de sementes com a pl
  var u=s/16;box(x+3*u,y+2*u,10*u,13*u,'#3b2414');box(x+4*u,y+3*u,8*u,11*u,'#c9a070');box(x+4*u,y+3*u,8*u,2*u,'#8f6238');box(x+4*u,y+12*u,8*u,2*u,'#a97f50');return atlasIco('c_'+PLANTA85[id.slice(2)],x+4*u,y+5*u,8*u)}
 ic(id,x,y,s)};
 icon.cru=function(id,x,y,s){var n=ORD.indexOf(id);if(n>=0)X.drawImage(ITENS,n*32,0,32,32,x,y,s,s)};
+window.CRU85={f:icon.cru,im:ITENS,ord:ORD};
 var th=thumb;thumb=function(k,x,y,w){if(k==='fogueira')return atlasIco('fogo0',x+w*.1,y+w*.2,w*.8);if(k==='canteiro')return atlasIco('solo',x+w*.12,y+w*.25,w*.76);th(k,x,y,w)};
 })();
 /* roça da Dara e obra do Tomé: terra, plantas e madeira de verdade, ordenadas com os personagens */

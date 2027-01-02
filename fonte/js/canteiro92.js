@@ -43,7 +43,7 @@ function gota(i,j){for(var n=0;n<5;n++)parts.push({x:(i%N)*T+j%3*21+4+Math.rando
 /* conta a colheita na hora para o pedido da Dara e para a campanha */
 function contar(){if(P.sq&&P.sq[0])P.sq[0].n++;var s=CAMP.S();if(s.c===2&&s.e===2)s.h++}
 function colher(i,j,foice){var v=covas(W.o[i]),s=v[j];if(!madura(s))return false;var c=CROPS[s.c];if(!give('comida',c[4]))return false;/* mochila cheia: a planta fica */
-recebe('s_'+c[0],2);if(CAT[c[0]]===2)recebe(c[0],2);v[j]=null;burst(i%N*T+11+j%3*21,(i/N|0)*T+10+(j/3|0)*20,'#8fd15a');P.stats.colheitas=(P.stats.colheitas||0)+1;contar();if(foice)recebe('comida',1);return c[1]}
+recebe('s_'+c[0],2);if(CAT[c[0]]===2)recebe(c[0],2);v[j]=null;burst(i%N*T+11+j%3*21,(i/N|0)*T+10+(j/3|0)*20,'#8fd15a');P.stats.colheitas=(P.stats.colheitas||0)+1;contar();if(foice)recebe('comida',window.NT99?NT99('foice'):1);return c[1]}
 function plantar(i,j,n){var o=W.o[i],v=covas(o),id='s_'+CROPS[n][0];if(v[j]||!count(id))return false;
 grow();/* acerta o relógio do canteiro antes: a planta nova não herda tempo passado */take(id,1);v[j]={c:n,g:0,w:0};act(4);beep(300,.09,'triangle');return true}
 /* uma carga por planta que precisa; vazio, pronta ou já molhada não recebe nem gasta. Pouca água: primeiro as mais secas */

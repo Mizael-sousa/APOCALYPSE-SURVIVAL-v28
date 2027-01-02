@@ -57,7 +57,7 @@ if(e&&clock-e.hurt<.13&&(clock*30|0)%2)al*=.45;X.globalAlpha*=al;if(e&&e.prep>0)
 
 /* ---------- golpes, projéteis e áreas ---------- */
 var PROJ=[],AREA=[],NUV=[],TEIA_T=0,TREME=0,INTRO=0,CART=null,FIM=0;
-function dano(n,x,y){if(P.hp<=0||INTRO>0)return;n*=(count('armadura')?.7:1)*(count('colete')?.6:1)*(count('amu_safira98')?.8:1);P.hp-=n;levantar();beep(90,.2,'sawtooth');burst(P.x,P.y,'#c33');if(n>8)TREME=Math.max(TREME,.25)}
+function dano(n,x,y){if(P.hp<=0||INTRO>0)return;/* proteção: oficina99.js */P.hp-=n;levantar();beep(90,.2,'sawtooth');burst(P.x,P.y,'#c33');if(n>8)TREME=Math.max(TREME,.25)}
 function area(x,y,r,t,n,cor,fim){AREA.push({x:x,y:y,r:r,t:t,tt:t,n:n,cor:cor,fim:fim})}
 function tiro(x,y,g,v,k,n){PROJ.push({x:x,y:y,vx:Math.cos(g)*v,vy:Math.sin(g)*v,k:k,n:n,t:3})}
 function perto(e){return Math.hypot(P.x-e.x,P.y-e.y)}

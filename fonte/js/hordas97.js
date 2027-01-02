@@ -129,7 +129,7 @@ if(e.leva){/* com a carga: volta por onde veio */if(!SAI)SAI=campo(esp);e.fuga+=
 var dx=P.x-e.x,dy=P.y-e.y,d=Math.hypot(dx,dy)||1;
 if(d<300&&P.hp>0&&!(e.teima>clock)&&!sheltered()&&aVista(e,d)){if(e.k==='bomba'&&d<58)return estoura(e);
 if(d>52){var ox=e.x,oy=e.y;moveBody(e,dx/d*v*dt,dy/d*v*dt);if(Math.hypot(e.x-ox,e.y-oy)<v*dt*.3){if((e.par=(e.par||0)+dt)>.5){e.par=0;e.nt=Math.min(4,(e.nt||0)+1);e.teima=clock+2.5*e.nt}}else e.par=0}
-else if(e.c<0){e.c=1.2;P.hp-=K[2]*(1+.05*Math.min(12,h.nv-1))*(count('armadura')?.7:1);levantar();beep(90,.2,'sawtooth');burst(P.x,P.y,'#c33')}return}
+else if(e.c<0){e.c=1.2;P.hp-=K[2]*(1+.05*Math.min(12,h.nv-1));levantar();beep(90,.2,'sawtooth');burst(P.x,P.y,'#c33')}return}
 var s=segue(e,F,v,dt);if(s>=0){if(e.k==='bomba')return estoura(e);if(e.c<0)quebrar(s,e)}
 else if(s===-3){var i=tileOf(e);solta(e);if(tileOf(e)===i&&(e.par=(e.par||0)+dt)>4){var l=entrada(h.lado);if(l.length){var p=px(l[0]);e.x=p[0];e.y=p[1]}e.par=0}}
 else if(s===-1){/* chegou ao armazém */if(e.k==='bomba')return estoura(e);if(e.c<0){e.c=1.2;e.saq=(e.saq||0)+1;var q=px(armazem());e.ax=q[0];e.ay=q[1];poeira(q[0],q[1],'#c9a86a');beep(180,.1,'square',.06);if(!h.at.saq){h.at.saq=1;toast('Estão saqueando o armazém! Derrote quem leva a carga')}
