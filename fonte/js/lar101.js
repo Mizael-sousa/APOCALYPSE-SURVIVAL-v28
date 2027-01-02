@@ -253,7 +253,7 @@ function porCat(n){return Object.keys(K).filter(function(k){return K[k].c===n})}
 function deDec(l){return Object.keys(DEC).filter(function(k){return k.slice(0,2)==='d_'&&l.indexOf(DEC[k].cat)>=0&&(!/^d_tw_/.test(k)||TABS.some(function(t){return t[0]==='Exclusivos'&&t[1].indexOf(k)>=0}))})}
 function aba(n){var t=TABS.filter(function(t){return t[0]===n})[0];return t?t[1]:[]}
 var CATS=[['Casas',function(){return CASAS.tipos.concat(['moradia','estufagrande'],aba('Estruturas').filter(function(k){return CASAS.modelos.indexOf(k)>=0&&k!=='moradia'&&k!=='estufagrande'}))}],
-['Pisos',function(){return Object.keys(PISOS)}],['Cercas',function(){return['cerca'].concat(porCat(2).slice(0,5),'portao',porCat(2).slice(5),aba('Estruturas').indexOf('paredep')>=0?'paredep':[])}],
+['Pisos',function(){return Object.keys(PISOS).concat('pier103')}],['Cercas',function(){return['cerca'].concat(porCat(2).slice(0,5),'portao',porCat(2).slice(5),aba('Estruturas').indexOf('paredep')>=0?'paredep':[])}],
 ['Móveis',function(){return['cama','cama2'].concat(porCat(3),'cadeira','mesa',deDec([3]),'fogao','divisoria')}],['Guardar',function(){return['bau','baug','armario','prateleira'].concat(porCat(4),deDec([5]))}],
 ['Luzes',function(){return['luminaria'].concat(porCat(5),deDec([1]),'fogueira')}],['Enfeites',function(){return porCat(6).concat(deDec([0,2,4]))}],['Quintal',function(){return porCat(7).concat(Object.keys(AGRO100.POM),'placa')}]];
 function itens(c){return c[1]().filter(function(k){return BUILD[k]})}

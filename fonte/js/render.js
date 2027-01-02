@@ -115,4 +115,4 @@ function drawHUD(){panel(76,54,450,252);[['vida',P.hp,'#e0504a','Vida'],['fome',
 var h=G.time%1440;text(P.temp.toFixed(0)+' °C   Dia '+(1+Math.floor(G.time/1440))+'   '+(h/60|0)+':'+('0'+(h%60|0)).slice(-2),300,290,28,'#ffe9b0','center');
 if(Q[P.q]){var q=Q[P.q],ob=q[2].filter(function(o){return(P.stats[o[1]]||0)<o[2]})[0];panel(76,320,450,86);text(q[0],96,354,26,'#ffd23f');if(ob)text(ob[0]+' '+(P.stats[ob[1]]||0)+'/'+ob[2],96,390,20)}var pr=prompt_();if(pr)dica(pr);
 drawMap(1648,70,2);
-for(var i=0;i<6;i++){var x=525+i*146,s=P.inv[i];panel(x,916,138,112,i===P.hot);if(s){icon(s.id,x+37,924,64);text('x'+s.n,x+126,1012,26,'#ffd23f','right');text(IT[s.id].replace("Semente: ",""),x+12,1012,19)}}}
+for(var i=0;i<6;i++){var x=525+i*146,s=P.inv[i];panel(x,916,138,112,i===P.hot);if(s){icon(s.id,x+37,924,64);var um=s.n===1&&TOOLS.indexOf(s.id)>=0;if(!um)text('x'+s.n,x+126,1012,26,'#ffd23f','right');text(IT[s.id].replace("Semente: ",""),x+12,1012,19,null,null,um?116:74)}}}

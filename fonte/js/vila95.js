@@ -93,7 +93,7 @@ box(x+6,y+w-18,w-12,14,'#8b7757');[x+2,x+w-12].forEach(function(a){box(a,y+w*.2,
 atlas('lenha',x+w+6,y+w+2,1.2);box(x+w*.2,y+w*.06,w*.6,16,'#05080f');box(x+w*.2+3,y+w*.06+3,(w*.6-6)*p,10,'#ffd23f');return true};
 
 /* ---------- dia da vila: comida, horários, quem está longe ---------- */
-function alimentar(){var v=V(),h=hora();if(h<6)return;var falta=0;moradores().forEach(function(a){if(a.fed>=day())return;if(est('ensopado')>0){poeEst('ensopado',-1);a.fed=day();a.bom=1}else if(est('comida')>0||est('ovo')>0||est('leite')>0){poeEst(est('comida')>0?'comida':est('ovo')>0?'ovo':'leite',-1);a.fed=day();a.bom=0}else falta++});
+function alimentar(){var v=V(),h=hora();if(h<6)return;var falta=0;moradores().forEach(function(a){if(a.fed>=day())return;if(est('ensopado')>0){poeEst('ensopado',-1);a.fed=day();a.bom=1}else if(est('comida')>0||est('ovo')>0||est('leite')>0||est('file103')>0){poeEst(est('comida')>0?'comida':est('file103')>0?'file103':est('ovo')>0?'ovo':'leite',-1);a.fed=day();a.bom=0}else falta++});
 if(falta&&v.dia!==day()){v.dia=day();toast('Falta comida no armazém: '+falta+(falta>1?' moradores não vão':' morador não vai')+' trabalhar hoje')}}
 function comeu(a){return a.fed>=day()||hora()<6&&a.fed>=day()-1}
 function plano(s){var h=hora();if(s.role==='guarda'&&comeu(s))return h>=9&&h<14?'casa':P.wx.k==='temp'&&!isNight()?'casa':'';if(isNight()||h>=19.5||h<6||P.wx.k==='temp')return'casa';return h<7||h>=17||!comeu(s)||!s.role?'praca':''}
@@ -254,7 +254,7 @@ function num(x,t,v,c){panel(x,176,404,84);texto(t,x+24,230,28,'#cfe0f5',null,240
 S.draw=function(){var v=V(),m=moradores(),i;S.els=[];box(0,0,1920,1080,'rgba(6,10,18,.82)');panel(96,30,1728,1020);texto('Comunidade',140,106,50,'#ffd23f',null,330);
 ['Moradores','Armazém','Animais','Defesa'].forEach(function(t,n){var on=S.aba===n,x=490+n*268;el('t'+n,x,54,254,84,function(){S.aba=n;S.pg=0;S.f='t'+n;S.sel=null});quadro(x,54,254,84,S.f==='t'+n?'#ffd23f':'#c9a86a',on?'#3d4a2c':'#1b2231');texto(t,x+127,107,34,on?'#ffe9b0':'#a9b4c8','center')});
 el('x',1580,54,200,84,S.back);quadro(1580,54,200,84,S.f==='x'?'#ffd23f':'#c9a86a',S.f==='x'?'#ffd23f':'#5a2620');texto('Fechar',1680,107,34,S.f==='x'?'#161616':'#fff4d6','center');
-if(!S.aba){num(130,'Moradores',m.length);num(548,'Camas livres',vagas(),vagas()?'#8fe07a':'#ffc46a');var ref=est('comida')+est('ensopado')+est('ovo')+est('leite');num(966,'Refeições',ref,ref>=m.length?'#8fe07a':'#ff8a7a');num(1384,'Obras',obras().length);
+if(!S.aba){num(130,'Moradores',m.length);num(548,'Camas livres',vagas(),vagas()?'#8fe07a':'#ffc46a');var ref=est('comida')+est('file103')+est('ensopado')+est('ovo')+est('leite');num(966,'Refeições',ref,ref>=m.length?'#8fe07a':'#ff8a7a');num(1384,'Obras',obras().length);
 if(!m.length){texto('Ninguém mora na vila ainda.',960,450,40,'#fff4d6','center');quebra('Procure sobreviventes pelo mundo, ajude e convide. O quadro de avisos da praça e o botão abaixo dizem para que lado ir.',30,1200).forEach(function(l,n){text(l,960,510+n*42,30,'#cfe0f5','center')})}
 var np=Math.max(1,Math.ceil(m.length/6));S.pg=Math.min(S.pg,np-1);m.slice(S.pg*6,S.pg*6+6).forEach(function(a,n){cartao(a,130+n%3*560,286+(n/3|0)*224,540,206,'m'+n)});
 if(np>1){botao('pa','◀',130,758,200,76,S.pg>0,function(){S.pg=Math.max(0,S.pg-1)});text((S.pg+1)+' / '+np,960,806,32,'#cfe0f5','center');botao('pp','▶',1590,758,200,76,S.pg<np-1,function(){S.pg=Math.min(np-1,S.pg+1)})}

@@ -10,7 +10,7 @@ for(var j=0;j<N;j++)for(var i=0;i<N;i++){var k=j*N+i,c=C[W.g[k]]||C[0];g.fillSty
 var o=W.o[k];if(o&&/arvore/.test(o.t)){g.fillStyle='#2f5233';g.fillRect(i*K,j*K,3,3)}else if(o&&/pedra|rocha/.test(o.t)){g.fillStyle='#55555c';g.fillRect(i*K+1,j*K+1,2,2)}else if(o&&/parede|ruina|porta/.test(o.t)){g.fillStyle='#3b2a1c';g.fillRect(i*K,j*K,K,K)}}
 }
 /* tipos: cor, forma, nome na legenda */
-var TP={casa:['#f2d48a','casa','Casa'],base:['#8ac850','⌂','Base registrada'],oficina:['#48a8ff','O','Oficina'],deposito:['#d99a3a','D','Depósito'],bunker:['#ff9a4a','B','Bunker'],loja:['#ff7ac8','$','Loja ou comerciante'],caverna:['#8fd6ff','C','Caverna'],praca:['#ffd8a0','P','Praça'],lenda:['#ff5a5a','★','Lenda'],local:['#5fe0ff','L','Local descoberto'],morador:['#7dffb0','dot','Morador conhecido'],busca:['#ff8a2a','?','Procurado'],missao:['#ffe23a','alvo','Objetivo da missão']};
+var TP={casa:['#f2d48a','casa','Casa'],base:['#8ac850','⌂','Base registrada'],oficina:['#48a8ff','O','Oficina'],deposito:['#d99a3a','D','Depósito'],bunker:['#ff9a4a','B','Bunker'],loja:['#ff7ac8','$','Loja ou comerciante'],caverna:['#8fd6ff','C','Caverna'],praca:['#ffd8a0','P','Praça'],lenda:['#ff5a5a','★','Lenda'],pesca:['#5fa8ff','~','Píer de pesca'],local:['#5fe0ff','L','Local descoberto'],morador:['#7dffb0','dot','Morador conhecido'],busca:['#ff8a2a','?','Procurado'],missao:['#ffe23a','alvo','Objetivo da missão']};
 function juntar(){if(clock-pt<.5&&clock>=pt)return;pt=clock;pts=[];var usado={};
 function add(x,y,t,n){x=Math.max(0,Math.min(N-1,x|0));y=Math.max(0,Math.min(N-1,y|0));var k=x+','+y;if(usado[k])return;usado[k]=1;pts.push({x:x+.5,y:y+.5,t:t,n:n})}
 function ai(i,t,n){add(i%N,i/N|0,t,n)}
@@ -24,7 +24,7 @@ if(P.vila85&&P.vila85.praca)add(P.vila85.praca[0]+5,P.vila85.praca[1]+4,'praca',
 var v=P.v62&&P.v62.pos||{};for(var k in v)if(/^com/.test(k))ai(v[k],'loja','Comerciante de '+['sementes','materiais','raridades'][+k[3]]);
 (P.pois||[]).forEach(function(p){if(p.v)add(p.x,p.y,'local',LUGAR[p.k][0])});
 P.npc.forEach(function(n,i){if(n.met&&n.dentro==null)add(n.x/T,n.y/T,'morador',PEOPLE[i][0])});
-if(window.LEND102)LEND102.mapa(add);GENTE95.mapa(add);
+if(window.LEND102)LEND102.mapa(add);if(window.PESCA103)PESCA103.mapa(add);GENTE95.mapa(add);
 VIAJ82().forEach(function(n){if(P.v82[n.viaj].met)add(n.x/T,n.y/T,'morador',CONVERSA82.nome(n)||n.viaj[0].toUpperCase()+n.viaj.slice(1))})}
 /* laboratório e cartão da história, carga e maleta dos pedidos, caixas da missão de exploração (só em área já vista) */
 function buscas(){var l=[],i;for(i in LOST){var q=P.sq&&P.sq[i];if(q&&!q.n&&!q.done&&q.at)l.push([q.at,i==='1'?'Carga perdida':'Maleta perdida'])}
@@ -72,7 +72,7 @@ var BT=[['− Zoom','down'],['+ Zoom','up'],['Centralizar','y'],['◀ Ponto','le
 function grande(){var px=P.x/T,py=P.y/T,s=2*470/(N*1.42)*ZOOM[V.z];if(V.follow){V.x=V.z?px:N/2;V.y=V.z?py:N/2}
 box(0,0,1920,1080,'#0a0e14ee');mapa(960,520,470,V.x,V.y,s,15);
 X.save();X.beginPath();X.arc(960,520,470,0,7);X.clip();var c=regioes();for(var n in c)if(n!=='Casas abandonadas')text(n,960+(c[n][0]-V.x)*s,520+(c[n][1]-V.y)*s,26,'#fff3cf','center');X.restore();
-panel(40,60,380,440);text('Legenda',70,108,32,'#ffd23f');Object.keys(TP).forEach(function(k,i){icone(k,86,140+i*28,k==='morador'?9:11);text(TP[k][2],118,147+i*28,21,'#fff')});
+panel(40,60,380,440);text('Legenda',70,108,32,'#ffd23f');Object.keys(TP).forEach(function(k,i){icone(k,86,138+i*26,k==='morador'?9:11);text(TP[k][2],118,145+i*26,21,'#fff')});
 var al=pts.filter(function(p){return p.t==='missao'});panel(40,510,380,500);text('Objetivos',70,558,28,'#ffd23f');al.slice(0,6).forEach(function(p,i){text(p.n,70,602+i*68,22,'#fff');text(Math.round(Math.hypot(p.x-px,p.y-py))+' passos',70,630+i*68,20,'#ffe23a')});if(!al.length)text(MIS.M().gps===false?'Indicações desligadas':'Sem destino fixo',70,602,22,'#fff');
 var p=pts[V.sel];panel(1500,60,380,250);text('Pontos: '+pts.length,1530,110,30,'#ffd23f');if(p){text(p.n,1530,165,22,'#fff');text(Math.round(Math.hypot(p.x-px,p.y-py))+' passos',1530,205,24,'#ffe9b0');disco(960+(p.x-V.x)*s,520+(p.y-V.y)*s,5,'#fff')}else text('Escolha com ◀ ▶',1530,165,24,'#fff');
 if(S().dest)text('Destino: '+S().dest.n,1530,260,20,'#ff8a7a');

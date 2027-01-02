@@ -30,16 +30,17 @@ TABS.splice(1+TABS.findIndex(function(t){return t[0]==='Móveis'}),0,['Máquinas
 var inf=window.INFO;window.INFO=function(k){return E[k]?E[k].t:inf?inf(k):''};
 
 /* ---------- ferramentas que evoluem ---------- */
-var EVO=['machado','picareta','lanca','espada','enxada','foice','regador','besta99','martelo99'],SUF=['','',' de ferro',' de aço',' de cristal',' ancestral'],COR=['','','#dfe9f2','#5f97e6','#3fe0f0','#ffc928'],DURA=[1,1,1.5,2,3,4.5],NOMES={};
+IT.vara103='Vara de pescar';/* o resto da vara está em pesca103.js */
+var EVO=['machado','picareta','lanca','espada','enxada','foice','regador','besta99','martelo99','vara103'],SUF=['','',' de ferro',' de aço',' de cristal',' ancestral'],COR=['','','#dfe9f2','#5f97e6','#3fe0f0','#ffc928'],DURA=[1,1,1.5,2,3,4.5],NOMES={};
 var PRECO=[0,0,[{barra99:2,madeira:3},2,15],[{aco99:2,couro:1},4,30],[{liga99:2,tabua:3},7,50],[{liga99:3,nucleo98:1},9,90]];
 EVO.forEach(function(id){NOMES[id]=IT[id]});
 function NT(id){return P&&P.of99&&P.of99.f[id]||1}window.NT99=NT;
 function nomes(){EVO.forEach(function(id){IT[id]=NOMES[id]+SUF[NT(id)]})}
-function efeito(id,n){var d=' Dura '+String(DURA[n]).replace('.',',')+'x.';return id==='machado'||id==='picareta'?(n>4?'1 golpe, +':Math.ceil(6/(n+1))+' golpes, +')+(n-1)+(id==='machado'?' madeira':' pedra')+'.'+d:id==='regador'?'Leva água para '+(36+18*(n-1))+' plantas.':id==='enxada'?'Gasta menos energia.'+d:id==='foice'?'+'+n+' comida por planta.'+d:'Dano +'+(25*(n-1))+'%.'+d}
+function efeito(id,n){var d=' Dura '+String(DURA[n]).replace('.',',')+'x.';return id==='machado'||id==='picareta'?(n>4?'1 golpe, +':Math.ceil(6/(n+1))+' golpes, +')+(n-1)+(id==='machado'?' madeira':' pedra')+'.'+d:id==='vara103'?'Linha '+(18*(n-1))+'% mais firme, lança mais longe e atrai peixes raros.'+d:id==='regador'?'Leva água para '+(36+18*(n-1))+' plantas.':id==='enxada'?'Gasta menos energia.'+d:id==='foice'?'+'+n+' comida por planta.'+d:'Dano +'+(25*(n-1))+'%.'+d}
 Object.defineProperty(window,'REGA85',{configurable:true,get:function(){return 36+18*(NT('regador')-1)},set:function(){}});
 var ht=hit;hit=function(i,o){var id=o.t==='arvore'?'machado':'picareta',n=P.eq===id?NT(id):1,vivo=W.o[i];if(n>1&&P.en>=3)o.h=(o.h||0)+n-1;ht(i,o);if(n>1&&vivo&&(vivo.t==='arvore'||vivo.t==='pedra')&&!W.o[i])recebe(id==='machado'?'madeira':'pedra',n-1)};
 var resto={},we=wear;wear=function(id){var n=NT(id);if(n>1&&P.eq===id){resto[id]=(resto[id]||0)+1/DURA[n];if(resto[id]<1)return;resto[id]--}we(id)};
-var da=danoArma;danoArma=function(){var d=da(),q=P.eq,o=P.of99;if(BASE[q])d*=BASE[q]/8;if(EVO.indexOf(q)>=0&&!/enxada|foice|regador/.test(q))d*=1+.25*(NT(q)-1);return d*(o&&o.ef.forca>0?1.4:1)};
+var da=danoArma;danoArma=function(){var d=da(),q=P.eq,o=P.of99;if(BASE[q])d*=BASE[q]/8;if(EVO.indexOf(q)>=0&&!/enxada|foice|regador|vara103/.test(q))d*=1+.25*(NT(q)-1);return d*(o&&o.ef.forca>0?1.4:1)};
 
 /* ---------- nível de criação ---------- */
 var MAXN=10,BAN=null;function meta(n){return 30+20*(n-1)}

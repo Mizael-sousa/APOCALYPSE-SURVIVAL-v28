@@ -81,3 +81,8 @@
 78. v102: lutas: Besta tonta ao bater no pilar, Loba cansada após três saltos, brotos protegem e curam o Ancião, acertar o Ceifador verdadeiro apaga as cópias; fúria de cada um.
 79. v102: morrer, fugir ou salvar no meio da luta: a lenda volta a dormir e a oferenda continua valendo; revanche após 5 dias, mais forte.
 80. v102: recompensas com a mochila cheia chegam depois; efeito das quatro relíquias; quatro troféus em Construir e decorar > Enfeites; não se constrói dentro da arena.
+81. v103: Menu > Pesca: fazer a vara, fazer e trocar iscas, álbum com silhuetas, ajuda, cesto (limpar, soltar) e prêmios.
+82. v103: segurar USAR mede a força e soltar lança; fisgar só quando a boia afunda; só segurar arrebenta a linha, só soltar perde o peixe; dano cancela a pesca.
+83. v103: lago, rio, serra, cavernas e lava do Poço do Capataz dão peixes diferentes conforme hora, estação e chuva; lendários só com isca nobre.
+84. v103: andar no píer, salvar em cima dele, construir e desmontar píer próprio; remar, salvar no barco e sair na margem.
+85. v103: assar filé na fogueira, moqueca no fogão, peixe no aquário, troféus dos três lendários, vila comendo filé do armazém.
