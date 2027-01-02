@@ -12,10 +12,11 @@ function brisa(x,y){var f=ventoForca();return Math.sin(clock*1.9+(x*7+y*13)%23)*
 function planta85(cx,base,id,st,x,y){var k=PLANTA85[id];if(!k)return;var s=brisa(x,y);
 if(st<=0)atlasOnda('c_seedling',cx,base-8,1.7,s*.4);else if(st===1)atlasOnda('jc_'+k,cx,base-4,1.15,s*.6);else if(st===2)atlasOnda('jc_'+k,cx,base-2,1.75,s);else atlasOnda('c_'+k,cx,base-2,1.95,s)}
 /* v90: planta de uma cova. e: escala; só a copa balança (dois recortes) */
-function desenhaCova(s,cx,base,e,ix,iy,j){var st=Math.min(3,s.g*3|0),k=PLANTA85[CROPS[s.c][0]],r=ATLAS85[st?(st<3?'jc_':'c_')+k:'c_seedling'];if(!r||!ATLAS.width)return;
-e*=st===1?.72:1;var w=r[2]*e,a=r[3]*.55|0,b=r[3]-a,x=cx-w/2,y=base-r[3]*e;
+function desenhaCova(s,cx,base,e,ix,iy,j){var st=AGRO100.etapa(s),k=PLANTA85[CROPS[s.c][0]],r=ATLAS85[st>1?(st<4?'jc_':'c_')+k:'c_seedling'];if(!r||!ATLAS.width)return;
+/* v100: cresce aos poucos dentro de cada estágio */if(s.a)AGRO100.graos(cx,base,2*e,s.a);e*=st===0?.5:st===1?.6+s.g*1.4:st<4?.5+s.g*.6:1;var w=r[2]*e,a=r[3]*.55|0,b=r[3]-a,x=cx-w/2,y=base-r[3]*e;
 X.drawImage(ATLAS,r[0],r[1],r[2],a,x+brisa(ix*3+j,iy)*.35,y,w,a*e);X.drawImage(ATLAS,r[0],r[1]+a,r[2],b,x,y+a*e,w,b*e);
-if(st===3&&(clock*1.5+ix+j|0)%4===0){box(cx+5,y,2,6,'#fff3b0');box(cx+3,y+2,6,2,'#fff3b0')}}
+if(st===3)AGRO100.flores(cx,y,w,r[3]*e,1.5,s.c);
+if(st===4&&(clock*1.5+ix+j|0)%4===0){box(cx+5,y,2,6,'#fff3b0');box(cx+3,y+2,6,2,'#fff3b0')}}
 /* terra com as 9 covas marcadas, pronta numa imagem só: [seca, molhada] */
 var TERRA=null,CX=[0,22,42,64],BASE=[21,40,59];
 function terra(r){var c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=T;g.imageSmoothingEnabled=false;g.drawImage(ATLAS,r[0],r[1],r[2],r[3],0,0,T,T);
@@ -26,7 +27,8 @@ DESENHA_CHAO.push(function(list){if(P.cv||!ATLAS.width)return;if(!TERRA)TERRA=[t
 plots().forEach(function(k){var i=+k,o=W.o[i];if(o.e)return;var ix=i%N,iy=i/N|0,x=ix*T,y=iy*T;if(x<cam.x-T*2||y<cam.y-T*2||x>cam.x+1920/z+T||y>cam.y+1080/z+T*2)return;
 var v=covas(o),m=v.map(function(s){return chove||s&&s.w>0?1:0}),igual=m.every(function(q){return q===m[0]});if(igual)X.drawImage(TERRA[m[0]],x,y);
 [0,1,2].forEach(function(f){var tem=false;[0,1,2].forEach(function(n){var j=f*3+n;if(!igual)X.drawImage(TERRA[m[j]],CX[n],CX[f],CX[n+1]-CX[n],CX[f+1]-CX[f],x+CX[n],y+CX[f],CX[n+1]-CX[n],CX[f+1]-CX[f]);if(v[j])tem=true});
-if(tem)list.push({y:y+BASE[f],fn:function(){for(var n=0;n<3;n++)if(v[f*3+n])desenhaCova(v[f*3+n],x+12+n*20,y+BASE[f],1,ix,iy,f*3+n)}})});
+if(tem&&!AGRO100.gigante(o))list.push({y:y+BASE[f],fn:function(){for(var n=0;n<3;n++)if(v[f*3+n])desenhaCova(v[f*3+n],x+12+n*20,y+BASE[f],1,ix,iy,f*3+n)}})});
+if(AGRO100.gigante(o))list.push({y:y+58,fn:function(){AGRO100.desenhaGigante(v[0].c,x+32,y+60,ix,iy)}});
 if(alvo===i)cantos92(x,y,'#ffe08a')})});
 (function(){
 function cen(t,x,y,w){var n=OBJ.indexOf(t);if(n>=0)X.drawImage(IMG.cenario,n*48,0,48,64,x+32-w/2,y+64-w*4/3,w,w*4/3)}
@@ -43,7 +45,7 @@ if(t==='torre'&&(clock|0)%2){var r2=dw(q);LUZES.push([cx,y-44,90,.3]);return r2}
 if(/^tw_com/.test(t)){V62.npc(+t.slice(6),x,y);return true}
 if(t==='tw_estoque'){V62.estoque(x,y);return true}
 if(o.p){if(!o.e)return true;/* canteiro: desenhado com o chão */
- cen('estufa',x,y,96);covas(o).forEach(function(s,j){if(s)desenhaCova(s,x+17+j%3*15,y+20+(j/3|0)*17,.72,ix,iy,j)});X.globalAlpha=.18;box(x+10,y-6,44,58,'#cdeef7');X.globalAlpha=1;return true}
+ if(P.cv)return AGRO100.canteiroDentro(q);if(AGRO100.estufa(q))return true;cen('estufa',x,y,96);covas(o).forEach(function(s,j){if(s)desenhaCova(s,x+17+j%3*15,y+20+(j/3|0)*17,.72,ix,iy,j)});X.globalAlpha=.18;box(x+10,y-6,44,58,'#cdeef7');X.globalAlpha=1;return true}
 return dw(q)};
 /* cristais das cavernas: uma cor por lugar, com brilho próprio */
 var oc=window.objCaverna;window.objCaverna=function(q){if(q.o.t!=='cristal'||P.cv.k>2)return oc(q);var h=hsh(q.x/T|0,q.oy/T|0),n=GEMA[(h>>2)%5],cx=q.x+32;

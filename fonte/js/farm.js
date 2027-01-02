@@ -24,7 +24,7 @@ function storm(){plots().forEach(function(k){var o=W.o[k];if(!o.e)plantas(o).for
 function watered(i){return[-2,-1,0,1,2].some(function(a){return[-2,-1,0,1,2].some(function(b){var o=W.o[i+a*N+b];return o&&o.t==='reserv'})})}
 /* cada cova cresce sozinha: só nos minutos em que a terra dela esteve molhada */
 function grow(){plots().forEach(function(k){var o=W.o[k],dt=Math.max(0,G.time-o.u)||0,l=plantas(o);o.u=G.time;if(!dt||!l.length)return;var sempre=watered(+k),ch=sempre||o.e?0:CLIMA94.choveu(G.time-dt,G.time);/* minutos de chuva desde a última conta */
-l.forEach(function(s){var m=sempre?dt:Math.min(dt,s.w+ch),c=CROPS[s.c];s.w=sempre?Math.max(s.w,360):Math.min(1440,Math.max(0,s.w-dt+ch)+ch*3);s.g=Math.min(1,s.g+m*(o.e?1:c[3][season()])/c[2])})})}
+l.forEach(function(s){var m=sempre?dt:Math.min(dt,s.w+ch),c=CROPS[s.c];s.w=sempre?Math.max(s.w,360):Math.min(1440,Math.max(0,s.w-dt+ch)+ch*3);if(o.e&&o.n>2){m=dt;s.w=1440}/* estufa nível 3 rega sozinha */if(s.g<1)s.sec=Math.min(9999,(s.sec||0)+dt-m);s.g=Math.min(1,s.g+m*(o.e?1:c[3][season()])*AGRO100.fator(o,s)/c[2])})})}
 var fPlace=place;place=function(){var k=placing,i=front();fPlace();var o=W.o[i];if(o&&o.t===k&&k==='estufa'){o.p=1;o.cv=semPlantas();o.u=G.time;o.e=1;setObj(i,o)}};
 var fInt=interact;interact=function(){var i=front(),o=W.o[i];var bush=o&&o.t==='arbusto';fInt();if(bush&&!W.o[i]&&Math.random()<.35){var id='s_'+CROPS[Math.random()*5|0][0];if(give(id,1))toast('Encontrou '+IT[id])}};
 var fMig=migrate;migrate=function(){fMig();if(P.day0===undefined){P.day0=day();CROPS.slice(0,8).forEach(function(c){P.over['s_'+c[0]]=2})}if(!P.wx)P.wx={k:'sol',t0:G.time,until:G.time+600}};

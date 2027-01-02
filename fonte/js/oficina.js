@@ -20,7 +20,7 @@ panelW(1140,270,600,710);var nome=item?IT[id]:BUILD[id][0];ink(nome,1440,340,nom
 if(item){icon(id,1368,375,144);linhas(DESC[id],1440,550);ink('Você tem: '+count(id),1440,615,24,null,'center')}else{thumb(id,1368,370,144);if(window.INFO)linhas(INFO(id),1440,565)}
 var r=Object.keys(c);ink(r.length?'Materiais':'Devolve metade dos materiais',1190,655,30);
 r.forEach(function(m,n){var y=675+n*66,ok=count(m)>=c[m];icon(m,1190,y,52);ink(IT[m],1260,y+36,30);ink(count(m)+' / '+c[m],1690,y+36,32,ok?'#2f6b1c':'#b3261e','right')});
-var tr=!item&&window.OF99&&OF99.trava(id);ink(tr||(canPay(c)?(item?'OK: fabricar':'OK: posicionar'):'Faltam materiais'),1440,940,32,canPay(c)&&!tr?'#2f6b1c':'#b3261e','center');
+var tr=!item&&window.OF99&&OF99.trava(id);ink(tr||(canPay(c)?(item?'OK: fabricar':'OK: posicionar'):'Faltam materiais'),1440,Object.keys(c).length>3?960:940,32,canPay(c)&&!tr?'#2f6b1c':'#b3261e','center');
 ink('Setas: escolher   Cima: abas   Voltar: fechar'+(tot>3?'   ('+(fil+1)+'/'+tot+')':''),660,960,26,null,'center')};
 function usar(){var id=abas()[S.tab][1][S.i],c=custo(S.tab,id);
 if(!S.tab){if(MAXD[id]&&owned(id))return toast('Você já tem: repare na mochila');if(!canPay(c))return toast('Faltam materiais');pay(c);if(give(id,1)){P.stats['f_'+id]=1;if(window.OF99)OF99.fez(id);toast('Fabricado: '+IT[id]);beep(800,.2)}else for(var k in c)give(k,c[k]);return}

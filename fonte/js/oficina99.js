@@ -118,6 +118,9 @@ var EU=0,dj=desenhaJogador;desenhaJogador=function(){EU=1;dj();EU=0};
 var fe=ferramenta;ferramenta=function(id,x,y,g,esp,lado){var n=EU?NT(id):1,f=FERR[id],c=n>1&&f&&tinta(id,n);if(!c)return fe(id,x,y,g,esp,lado);var s=X.imageSmoothingEnabled;X.save();X.translate(x,y);if(esp)X.scale(-1,1);X.rotate(g-f[4]);X.imageSmoothingEnabled=true;X.drawImage(c,-f[2]*f[1],-f[3]*f[1],c.width*f[1],c.height*f[1]);X.restore();X.imageSmoothingEnabled=s};
 
 /* ---------- tela da máquina / bancada ---------- */
+/* botão mais próximo na direção da seta */
+function vizinho(els,c,k){var d={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[k];if(!d)return null;var b=null,bs=1e9;els.forEach(function(a){if(a===c)return;var dx=a.x+a.w/2-c.x-c.w/2,dy=a.y+a.h/2-c.y-c.h/2,p=dx*d[0]+dy*d[1],q;if(d[0])q=Math.max(0,a.y-c.y-c.h,c.y-a.y-a.h)+Math.abs(dy)*.2;else q=Math.max(0,a.x-c.x-c.w,c.x-a.x-a.w)+Math.abs(dx)*.15;if(p>8&&p+q*2.5<bs){bs=p+q*2.5;b=a}});return b}
+OF99.vizinho=vizinho;OF99.quadro=quadro;
 function quadro(x,y,w,h,c,f){box(x,y,w,h,'#0b0f18');box(x+3,y+3,w-6,h-6,c);box(x+8,y+8,w-16,h-16,f);[[x,y],[x+w-8,y],[x,y+h-8],[x+w-8,y+h-8]].forEach(function(p){box(p[0],p[1],8,8,'#0b0f18')})}
 function bar(x,y,w,h,f,c){box(x,y,w,h,'#05080f');box(x+3,y+3,w-6,h-6,'#2a3448');if(f>0)box(x+3,y+3,Math.max(4,(w-6)*Math.min(1,f)),h-6,c)}
 function seg(m){m=Math.ceil(m);return m<60?m+' s':(m/60|0)+' min'+(m%60?' '+m%60+' s':'')}
@@ -159,8 +162,7 @@ if(e.up){if(n<3){var cu=e.up[n-1],ok2=canPay(cu);botao('up','Melhorar: '+e.n[n],
 X.restore();faixa();if(!S.els.some(function(a){return a.id===S.f}))S.f=l.length?'c'+S.j:'x'};
 S.key=function(k){if(!S.els.length)S.draw();var c=S.els.filter(function(a){return a.id===S.f})[0]||S.els[0];
 if(k==='a'){if(c.id[0]==='c')S.toque=S.j===+c.id.slice(1)?1:0;c.fn();if(UI===S)S.draw();return}if(k==='back'||k==='y'||k==='start')return close_();
-var d={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[k];if(!d)return;var b=null,bs=1e9;S.els.forEach(function(a){if(a===c)return;var dx=a.x+a.w/2-c.x-c.w/2,dy=a.y+a.h/2-c.y-c.h/2,p=dx*d[0]+dy*d[1],q;if(d[0])q=Math.max(0,a.y-c.y-c.h,c.y-a.y-a.h)+Math.abs(dy)*.2;else{q=Math.max(0,a.x-c.x-c.w,c.x-a.x-a.w)+Math.abs(dx)*.15}if(p>8&&p+q*2.5<bs){bs=p+q*2.5;b=a}});
-if(b){S.f=b.id;if(b.id[0]==='c'){S.j=+b.id.slice(1);S.n=1}beep(330,.03);S.draw()}};
+var b=vizinho(S.els,c,k);if(b){S.f=b.id;if(b.id[0]==='c'){S.j=+b.id.slice(1);S.n=1}beep(330,.03);S.draw()}};
 if(o.q&&pronta(o))S.f='re';UI=S;beep(420,.06)}
 
 /* ---------- ligar ao jogo ---------- */
@@ -190,5 +192,6 @@ var hud=drawHUD;drawHUD=function(){hud();if(UI||P.hp<=0)return;var e=O().ef,n=0;
 /* jogos salvos: quem já fabricou coisas começa adiantado */
 var mg=migrate;migrate=function(){mg();if(!P.of99){var o=O(),n=0;for(var k in P.stats||{})if(k.indexOf('f_')===0){o.fez[k.slice(2)]=1;n+=10}ganha(n);BAN=null}var q=O();q.f=q.f||{};q.fez=q.fez||{};q.ef=q.ef||{};nomes()};
 var sp=startPlay;startPlay=function(){FL=[];BAN=null;resto={};sp();O();nomes()};
+OF99.ART=ART;OF99.FASE=FASE;OF99.cores={PD:PD,MD:MD,FE:FE,TJ:TJ};for(k in E)BLOCOS85[k]=1;/* prévia ao colocar */
 OF99._={pronta:pronta,recolher:recolher,tela:tela,FL:function(){return FL},NT:NT};
 })();

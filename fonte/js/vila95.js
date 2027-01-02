@@ -135,9 +135,9 @@ agricultor:function(a){var t=tarefaRoca()||ANIMAIS96.tarefa(est,poeEst,RES,centr
 /* próximo serviço da roça: colher, depois regar, depois plantar no que está vazio */
 function boa(c){return CROPS[c][3][season()]>0}
 function melhorSemente(o){var m=-1,v=0;CROPS.forEach(function(c,n){var e=est('s_'+c[0]),f=o.e?1:c[3][season()];if(e&&f>0&&f*100+Math.min(e,50)>v){v=f*100+Math.min(e,50);m=n}});return m}
-function tarefaRoca(){var c=centro(),m=null,mp=0;plots().forEach(function(k){k=+k;var o=W.o[k];if(!o||RES[k]>clock||Math.hypot(k%N-c[0],(k/N|0)-c[1])>34)return;var v=covas(o),p=v.some(function(s){return s&&s.g>=1})?3:v.some(function(s){return s&&s.g<1&&!(s.w>120)})&&!(wet()&&!o.e)?2:v.some(function(s){return !s})&&melhorSemente(o)>=0?1:0;if(p>mp){mp=p;m=k}});
+function tarefaRoca(){var c=centro(),m=null,mp=0;plots().forEach(function(k){k=+k;var o=W.o[k];if(!o||RES[k]>clock||Math.hypot(k%N-c[0],(k/N|0)-c[1])>34)return;var v=covas(o),p=AGRO100.gigante(o)?0:/* a gigante fica para você */v.some(function(s){return s&&s.g>=1})?3:v.some(function(s){return s&&s.g<1&&!(s.w>120)})&&!(wet()&&!o.e)?2:v.some(function(s){return !s})&&melhorSemente(o)>=0?1:0;if(p>mp){mp=p;m=k}});
 if(!mp)return null;return{x:px(m)[0],y:px(m)[1],i:m,dur:[0,7,6,7][mp],tipo:mp,ok:function(){return W.o[m]&&W.o[m].p},fim:function(){var o=W.o[m],g={};if(!o||!o.p)return null;grow();var v=covas(o);v.forEach(function(s,j){
-if(mp===3&&s&&s.g>=1){var q=CROPS[s.c];g.comida=(g.comida||0)+q[4];g['s_'+q[0]]=(g['s_'+q[0]]||0)+2;if(CAT[q[0]]===2)g[q[0]]=(g[q[0]]||0)+2;v[j]=null}
+if(mp===3&&s&&s.g>=1){var q=AGRO100.rende(o,s).g;for(var a in q)g[a]=(g[a]||0)+q[a];v[j]=null}
 else if(mp===2&&s&&s.g<1)s.w=Math.max(s.w,1440);else if(mp===1&&!s){var n=melhorSemente(o);if(n>=0){poeEst('s_'+CROPS[n][0],-1);v[j]={c:n,g:0,w:0}}}});if(mp===1)v.forEach(function(s){if(s&&s.g<1)s.w=Math.max(s.w,720)});return g}}}
 var FAZ={lenhador:'Cortando lenha',minerador:'Quebrando pedra',cozinheiro:'Cozinhando',construtor:'Construindo',agricultor:'Cuidando da roça'};
 function passeia(a,r,dt){if(!r.w||(r.wt-=dt)<0){var c=centro(),g=Math.random()*6.28,d=1.5+Math.random()*4.5,i=(c[1]+Math.round(Math.sin(g)*d))*N+c[0]+Math.round(Math.cos(g)*d);r.w=passa(i)?px(i):null;r.wt=5+Math.random()*6;if(!r.w){a.mv=false;return}}if(Math.hypot(r.w[0]-a.x,r.w[1]-a.y)<18||r.wt<2){a.mv=false;return}ir(a,r.w[0],r.w[1],dt)}

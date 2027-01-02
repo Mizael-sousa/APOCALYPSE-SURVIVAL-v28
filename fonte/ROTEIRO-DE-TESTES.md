@@ -66,3 +66,8 @@
 63. v99: besta: gasta flecha, respeita parede, dá prêmio, derruba os pilares do Guardião.
 64. v99: armadura, colete e amuleto de safira reduzem dano de zumbis comuns; poções e tempo na tela.
 65. v99: salvar e carregar com máquina trabalhando; jogo antigo começa com nível pelo que já fabricou.
+66. v100: plantar, regar e colher as 15 culturas antigas: mesmo tempo da v99 sem adubo e nunca rende menos.
+67. v100: culturas novas, páginas da lista de sementes, adubar um slot e todos, estrelas de qualidade, colheita voando.
+68. v100: nove abóboras adubadas e prontas viram uma gigante (também melancia, couve-flor, cebola, nabo e beterraba).
+69. v100: composteira, pomar (4 dias, frutas a cada 2, nada no inverno), receitas novas no fogão, almanaque em Menu > Agricultura.
+70. v100: melhorar estufa até o nível 3; estufa de vidro: construir, entrar, plantar, tanque, painel, sair, salvar e voltar.

@@ -21,12 +21,14 @@ casa_madeira:['Casa de madeira',{tabua:10,madeira:6},3,[0,0],[8,5],[]],
 casa_pedra:['Casa de pedra',{pedra:30,tabua:6,ferro:2},3,[0,0],[10,6],[]],
 loja_vila:['Loja da vila',{},4,[0,0],[9,6],[]],
 /* v95: moradia dos sobreviventes. Nasce como obra (c.ob = 0 a 9 etapas; ver vila95.js) e fica pronta com 2 camas */
-moradia:['Moradia (obra, 2 camas)',{madeira:20,pedra:8},3,[0,0],[8,5],[[0,0,'cama'],[2,0,'cama'],[4,0,'luminaria'],[6,0,'mesa'],[7,0,'armario']]]};
+moradia:['Moradia (obra, 2 camas)',{madeira:20,pedra:8},3,[0,0],[8,5],[[0,0,'cama'],[2,0,'cama'],[4,0,'luminaria'],[6,0,'mesa'],[7,0,'armario']]],
+/* v100: estufa em que se entra; canteiros, tanque e painel já vêm dentro (agro100.js) */
+estufagrande:['Estufa de vidro',{vidro:20,barra99:8,tabua:10,pedra:20},4,[0,0],[9,7],[[0,0,'tanque100'],[4,0,'painel100']].concat([1,2,6,7].reduce(function(l,x){return l.concat([[x,1,'canteiro'],[x,3,'canteiro'],[x,5,'canteiro']])},[]))]};
 /* casas desde a v79 vêm vazias, menos a moradia */
-function vazia(c){return c.v>=79&&c.m!=='moradia'}
+function vazia(c){return c.v>=79&&c.m!=='moradia'&&c.m!=='estufagrande'}
 /* desenho inteiro de cada modelo: [imagem, largura do corpo, centro do corpo na imagem] */
 var INTEIRA={casa_palha:['sprites/casas/palha.png',74,37],casa_madeira:['sprites/casas/madeira.png',74,37],casa_pedra:['sprites/casas/pedra.png',74,37],moradia:['sprites/casas/madeira.png',74,37],loja_vila:['sprites/casas/loja.png',83,44]};
-for(var k in INTEIRA){var im_=new Image();im_.src=INTEIRA[k][0];INTEIRA[k][0]=im_}
+for(var k in INTEIRA){var im_=new Image();im_.src=INTEIRA[k][0];INTEIRA[k][0]=im_}window.INTEIRA80=INTEIRA;
 var TIPO=['casa_palha','casa_madeira','casa_pedra'],TROCADAS=['cabana','casinha','casapedra'];/* trocadas pelos três tipos; continuam valendo em jogos salvos */
 var EX={cabana:[[4,0,'bau']],casinha:[[5,0,'cadeira'],[0,4,'bau']],casapedra:[[2,0,'cadeira'],[0,5,'bau'],[5,0,'luminaria']],reforcada:[[3,0,'cadeira'],[8,5,'bau']],casagrande:[[0,7,'bau'],[6,3,'cadeira']],refugio:[[3,0,'bau']],bunkercasa:[[0,6,'bau'],[10,6,'bau']]};for(var h in EX)M[h][5]=M[h][5].concat(EX[h]);
 var MV={mesa:['Mesa',{madeira:5}],armario:['Armário (guarda itens)',{madeira:9,ferro:1}],luminaria:['Luminária',{madeira:2,ferro:2}],fogao:['Fogão',{pedra:6,ferro:3}],prateleira:['Prateleira',{madeira:6}],cama2:['Cama melhorada',{madeira:12,ferro:2}]};
