@@ -86,3 +86,8 @@
 83. v103: lago, rio, serra, cavernas e lava do Poço do Capataz dão peixes diferentes conforme hora, estação e chuva; lendários só com isca nobre.
 84. v103: andar no píer, salvar em cima dele, construir e desmontar píer próprio; remar, salvar no barco e sair na margem.
 85. v103: assar filé na fogueira, moqueca no fogão, peixe no aquário, troféus dos três lendários, vila comendo filé do armazém.
+86. v104: a carroça chega às 8h (o Colecionador às 20h30, nunca em noite de horda), aparece no mapa, parte às 19h30 e o chão volta como era.
+87. v104: comprar, vender, trocar e entregar encomenda por toque e por controle; mochila cheia, bolsa vazia e item reservado a 2 corações avisam o motivo.
+88. v104: salvar com a carroça parada e voltar: mesmo mercador e mesmo estoque; moedas e corações continuam.
+89. v104: sino, mapa do tesouro (cavar 3 vezes), pergaminho, pedra de amolar e amuleto fazem o que dizem.
+90. v104: os seis enfeites exclusivos podem ser colocados; cata-vento gira, gato acena, caixa de música toca.

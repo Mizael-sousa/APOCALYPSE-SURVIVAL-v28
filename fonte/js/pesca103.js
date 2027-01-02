@@ -43,7 +43,7 @@ IT.escama103='Escama lendária';CAT.escama103=1;DESC.escama103='De um peixe lend
 IT.amu_pesca103='Amuleto das Águas';CAT.amu_pesca103=6;DESC.amu_pesca103='Na mochila: os peixes mordem mais rápido e a linha aguenta mais.';
 CAT.vara103=3;DESC.vara103='Equipe e fique de frente para a água. Segure OK para lançar.';
 TOOLS.push('vara103');REC.push(['vara103',{madeira:4,fibra:4}]);MAXD.vara103=60;FIX.vara103={madeira:1,fibra:2};
-AGRO100.FOGAO.unshift(['grelhado103',{file103:1}],['moqueca103',{file103:2,tomate:1,agua:1}]);
+AGRO100.FOGAO.unshift(['grelhado103',{file103:1}],['moqueca103',{file103:2,cebola:1,agua:1}]);
 var COME={file103:[8,0,0,0],grelhado103:[45,0,0,10],moqueca103:[80,25,30,20]};
 var us=useSlot;useSlot=function(i){var s=P.inv[i],c=s&&COME[s.id];if(F_&&(!s||TOOLS.indexOf(s.id)>=0))cancelar();if(!c)return us(i);if(P.food>=100&&!(c[1]&&P.water<100)&&!(c[2]&&P.en<95)&&!(c[3]&&P.hp<100))return toast('Você não precisa disso agora');
 P.food=Math.min(100,P.food+c[0]);P.water=Math.min(100,P.water+c[1]);P.en=Math.min(100,P.en+c[2]);P.hp=Math.min(100,P.hp+c[3]);var n=IT[s.id];take(s.id,1);toast('Comeu: '+n);beep(520,.1)};
@@ -228,7 +228,7 @@ var at=attack;attack=function(){if(F_||CENA||P.remo&&P.eq==='vara103')return;at(
 var it=interact;interact=function(){if(placing)return it();if(P.remo){if(terra())return sairB();return it()}if(podeBarco())return entrarB();var i=mira(),o=W.o[i];if(!P.cv&&o&&o.t==='mural103')return tela('peixes');
 if(!P.cv&&o&&o.t==='fogueira')return assar();if(o&&o.t==='f_aquario')return aquario(i,o);if(pier(front())&&!o)return toast('Equipe a vara e aponte para a água');
 var ar=!P.cv&&o&&o.t==='arbusto';it();if(ar&&!W.o[i]&&Math.random()<.4){S().i.minhoca=(S().i.minhoca||0)+2;toast('Achou 2 minhocas')}};
-function assar(){var l=[['grelhado103',{file103:1}],['moqueca103',{file103:2,tomate:1,agua:1}]].map(function(r){return{ico:r[0],label:IT[r[0]]+' ('+cost(r[1])+')',fn:function(){for(var a in r[1])if(count(a)<r[1][a])return toast('Falta: '+IT[a]);if(!give(r[0],1))return;pay(r[1]);toast(IT[r[0]]+': pronto');beep(800,.2)}}});l.push({label:'Fechar',fn:close_});open_('Fogueira',l,'Asse o peixe que você limpou no cesto.',1)}
+function assar(){var l=[['grelhado103',{file103:1}],['moqueca103',{file103:2,cebola:1,agua:1}]].map(function(r){return{ico:r[0],label:IT[r[0]]+' ('+cost(r[1])+')',fn:function(){for(var a in r[1])if(count(a)<r[1][a])return toast('Falta: '+IT[a]);if(!give(r[0],1))return;pay(r[1]);toast(IT[r[0]]+': pronto');beep(800,.2)}}});l.push({label:'Fechar',fn:close_});open_('Fogueira',l,'Asse o peixe que você limpou no cesto.',1)}
 var pr=prompt_;prompt_=function(){if(placing)return pr();if(F_||CENA)return'';if(podePescar())return'Segure OK: lançar a linha'+(isca()?'':' (sem isca)');if(P.remo)return terra()?'OK: sair do barco':P.eq==='vara103'?'':'Reme até a margem para sair';if(podeBarco())return'OK: entrar no barco';var o=W.o[mira()];if(o&&!P.cv&&o.t==='mural103')return'OK: ver o mural da pesca';if(o&&!P.cv&&o.t==='fogueira')return'OK: assar peixe';if(o&&o.t==='f_aquario')return'OK: cuidar do aquário';return pr()};
 
 /* ---------- desenho no mundo ---------- */
@@ -313,7 +313,7 @@ X.restore()};
 U.key=function(k){if(!U.els.length)U.draw();var e=U.els.filter(function(e){return e.id===U.f})[0]||U.els[0];if(k==='a'){if(e.fn)e.fn();if(UI===U&&!U.els.some(function(q){return q.id===U.f}))U.f=U.f;return}if(k==='back'||k==='start')return U.back();if(k==='lb'||k==='rb'){var l=['peixes','cesto','iscas','premios'],n=(l.indexOf(U.aba)+(k==='rb'?1:3))%4;U.aba=l[n];U.f='t'+n;return}var b=OF99.vizinho(U.els,e,k);if(b){U.f=b.id;if(b.id[0]==='p')b.fn();if(/^t\d$/.test(b.id)&&k!=='up')b.fn();beep(330,.03)}};
 UI=U;U.draw()}
 function ajuda(v){var k=(TECLA[ENTRADA]||TECLA.tv).OK;open_('Como pescar',[{label:'Entendi',fn:typeof v==='function'?v:close_}],'1. Equipe a vara e fique de frente para a água.\n2. Segure '+k+' para medir a força e solte para lançar.\n3. Quando a boia afundar e aparecer o !, aperte '+k+'.\n4. Segure '+k+' para puxar. Se o peixe correr, solte!\n5. Mantenha a tensão no verde até ele chegar.\n\nCardumes com bolhas mordem mais rápido e trazem peixes raros.')}
-var pm=pauseMenu;pauseMenu=function(){F_=null;pm();var a=UI.items,n=-1;for(var i=1;i<a.length;i+=3)if(!a[i].vazio)n=i;n+=3;while(a.length<=n+1)a.push({vazio:1,label:''});a[n]={label:'Pesca',fn:function(){tela('peixes',pauseMenu)}}};
+var pm=pauseMenu;pauseMenu=function(){F_=null;pm();var a=UI.items,n=-3;for(var i=0;i<a.length;i+=3)if(!a[i].vazio)n=i;n+=3;while(a.length<=n+2)a.push({vazio:1,label:''});a[n]={label:'Pesca',fn:function(){tela('peixes',pauseMenu)}}};
 
 /* ---------- aquário e troféus ---------- */
 function aquario(i,o){var l=[];if(o.px)l.push({label:'Pegar '+F[o.px].n,fn:function(){if(S().c.length>=LIM)return toast('O cesto está cheio');S().c.push({s:o.px,cm:o.cm||F[o.px].cm[0]});o.px=null;setObj(i,o);close_();saveGame()}});
