@@ -37,7 +37,7 @@ for(var k in W.diff)if(W.diff[k]&&W.g[k]===1)W.g[k]=3;
 if(P.pois&&P.roadV!==2)tracarEstradas();firme(P);(P.npc||[]).forEach(firme)};
 window.desenhaPonte=function(x,y){var u=x*T,v=y*T,i;box(u,v,T,T,'#4a2f1b');for(i=0;i<4;i++){box(u+i*16+1,v,14,T,i%2?'#9a6b3f':'#8a5d36');box(u+i*16+6,v+8,4,4,'#3a2616')}
 if(y%30===0){box(u,v,T,9,'#5e3d22');box(u+4,v-6,9,18,'#3a2616')}else{box(u,v+T-9,T,9,'#5e3d22');box(u+4,v+T-18,9,18,'#3a2616')}};
-var dr=drawWorld;drawWorld=function(ts){dr(ts);if(!(P.cv&&P.cv.k>=100&&placing)||window.DEC&&DEC[placing])return;
+var dr=drawWorld;drawWorld=function(ts){dr(ts);if(!(P.cv&&P.cv.k>=100&&placing)||window.DEC&&DEC[placing]||LAR101.K[placing]||placing==='mover')return;
 var z=CFG.zoom||1.25,f=front(),x=f%N*T,y=(f/N|0)*T,ok=W.g[f]===2&&f!==17*N+20,o=W.o[f];if(placing!=='demolir'&&placing!=='mover')ok=ok&&!o;
 X.save();X.scale(z,z);X.translate(-Math.round(P.x-960/z),-Math.round(P.y-540/z));
 if(placing!=='demolir'&&placing!=='mover'){X.globalAlpha=.7;thumb(placing,x,y-10,64)}X.globalAlpha=1;box(x+2,y+2,60,60,ok?'rgba(80,230,110,.45)':'rgba(240,70,60,.5)');X.strokeStyle='#fff';X.lineWidth=3;X.strokeRect(x+2,y+2,60,60);X.restore();

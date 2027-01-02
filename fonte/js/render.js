@@ -36,7 +36,7 @@ if(t===1){/* margem: areia, linha molhada e espuma; a água aparece por baixo */
 else if(t===0&&!via)g.drawImage(ESTC,h%4*32,est*32,32,32,px,py,32,32);
 else if(t===2){if(h%6){b('#797870',0,0,32,32);for(s=0;s<6;s++)b(s%2?'#85847b':'#6f6e67',(h>>>s*3)%15*2,(h>>>(s*3+5))%15*2,2,2)}else g.drawImage(IMG.chao,(8+h%2)*32,0,32,32,px,py,32,32);if(est===3)b('rgba(214,226,240,.42)',0,0,32,32)}
 else{g.drawImage(IMG.chao,(via?11:x>52&&x<72?12:10)*32,0,32,32,px,py,32,32);if(est===3)b('rgba(214,226,240,.3)',0,0,32,32)}
-if(P.floor[i])g.drawImage(IMG.chao,FLOOR[P.floor[i]]*32,0,32,32,px,py,32,32);
+if(P.floor[i]){if(FLOOR[P.floor[i]]<90)g.drawImage(IMG.chao,FLOOR[P.floor[i]]*32,0,32,32,px,py,32,32);else LAR101.piso(g,P.floor[i],x,y,px,py,h)}
 else if(!ehGrama(x,y)&&!(window.ehPonte&&ehPonte(x,y)))for(n=0;n<4;n++){var d=[[0,-1],[0,1],[-1,0],[1,0]][n];if(ehGrama(x+d[0],y+d[1])&&(t!==1||n!==1))g.drawImage(ESTC,(7+n)*32,est*32,32,t===1?8:32,px,py-(t===1&&n===0?3:0),32,t===1?8:32)}
 PEDRINHAS88(g,x,y,px,py,h)}}
 function blocoChao(bx,by,est){var k=bx+','+by,c=BLOCO[k];if(c){c.uso=clock;return c}
@@ -112,6 +112,6 @@ if(k){LUZES.forEach(function(l){if(l[3])l[3]*=k});escurece('rgba(12,14,52,'+k+')
 function panel(x,y,w,h,on){box(x,y,w,h,on?'#ffd23f':'#c9a86a');box(x+4,y+4,w-8,h-8,'#182233ee')}
 function drawHUD(){panel(76,54,450,252);[['vida',P.hp,'#e0504a','Vida'],['fome',P.food,'#e0a040','Fome'],['sede',P.water,'#48a8e0','Sede'],['energia',P.en,'#8ac850','Energia']].forEach((b,i)=>{var y=68+i*48;icon(b[0],92,y,40);box(146,y+6,356,30,'#0a0f18');box(149,y+9,Math.max(0,b[1])*3.5,24,b[2]);box(149,y+9,Math.max(0,b[1])*3.5,7,'#fff4');text(b[3]+' '+Math.ceil(b[1]),158,y+29,22)});
 var h=G.time%1440;text(P.temp.toFixed(0)+' °C   Dia '+(1+Math.floor(G.time/1440))+'   '+(h/60|0)+':'+('0'+(h%60|0)).slice(-2),300,290,28,'#ffe9b0','center');
-if(Q[P.q]){var q=Q[P.q],ob=q[2].filter(function(o){return(P.stats[o[1]]||0)<o[2]})[0];panel(76,320,450,86);text(q[0],96,354,26,'#ffd23f');if(ob)text(ob[0]+' '+(P.stats[ob[1]]||0)+'/'+ob[2],96,390,20)}var pr=placing?'OK: colocar '+BUILD[placing][0]+'    VOLTAR: sair':prompt_();if(pr)dica(pr);
+if(Q[P.q]){var q=Q[P.q],ob=q[2].filter(function(o){return(P.stats[o[1]]||0)<o[2]})[0];panel(76,320,450,86);text(q[0],96,354,26,'#ffd23f');if(ob)text(ob[0]+' '+(P.stats[ob[1]]||0)+'/'+ob[2],96,390,20)}var pr=prompt_();if(pr)dica(pr);
 drawMap(1648,70,2);
 for(var i=0;i<6;i++){var x=525+i*146,s=P.inv[i];panel(x,916,138,112,i===P.hot);if(s){icon(s.id,x+37,924,64);text('x'+s.n,x+126,1012,26,'#ffd23f','right');text(IT[s.id].replace("Semente: ",""),x+12,1012,19)}}}

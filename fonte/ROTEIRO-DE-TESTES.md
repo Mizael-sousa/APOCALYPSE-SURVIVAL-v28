@@ -71,3 +71,8 @@
 68. v100: nove abóboras adubadas e prontas viram uma gigante (também melancia, couve-flor, cebola, nabo e beterraba).
 69. v100: composteira, pomar (4 dias, frutas a cada 2, nada no inverno), receitas novas no fogão, almanaque em Menu > Agricultura.
 70. v100: melhorar estufa até o nível 3; estufa de vidro: construir, entrar, plantar, tanque, painel, sair, salvar e voltar.
+71. v101: Menu > Construir e decorar: oito categorias, páginas, Posicionar; fora de casa e dentro de casa.
+72. v101: colocar, girar/trocar cor, mover (baú cheio vai junto) e demolir (devolve metade) cada peça; segundo toque no mesmo lugar confirma.
+73. v101: cabana de toras, chalé, casa de tijolos e casarão: três telhados, entrar, mobiliar, sair, salvar e voltar; janelas acesas à noite.
+74. v101: cercas e portões novos ligam entre si, seguram a horda e quebram; portão pode ir em cima de uma cerca.
+75. v101: luzes acendem e apagam, fonte dá água e enche o regador, bancos e balanço dão para sentar, decoração soma até +20 de conforto.

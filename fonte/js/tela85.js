@@ -10,7 +10,7 @@ var TECLA={tv:{OK:'OK',VOLTAR:'Voltar'},teclado:{OK:'Enter',VOLTAR:'Esc'},toque:
 addEventListener('keydown',function(e){ENTRADA=window.tizen||e.keyCode===403||e.keyCode===10009?'tv':'teclado'},true);
 addEventListener('pointerdown',function(e){if(e.pointerType==='touch')ENTRADA='toque'},true);
 (function(){var pp=pollPad;pollPad=function(){var a=JSON.stringify(padPrev);pp();if(JSON.stringify(padPrev)!==a)ENTRADA='pad'}})();
-function teclas(s){var t=TECLA[ENTRADA];return String(s).replace(/(^|\s)(OK|A|USAR): /g,'$1'+t.OK+': ').replace(/(^|\s)(VOLTAR|B): /g,'$1'+t.VOLTAR+': ')}
+function teclas(s){var t=ENTRADA==='toque'&&placing&&!UI?{OK:'COLOCAR',VOLTAR:'PRONTO'}:TECLA[ENTRADA];return String(s).replace(/(^|\s)(OK|A|USAR): /g,'$1'+t.OK+': ').replace(/(^|\s)(VOLTAR|B): /g,'$1'+t.VOLTAR+': ')}
 var dicaT=-9;function dica(s){if(!s||UI||mapOpen)return;s=teclas(s);X.font='bold 28px sans-serif';var w=Math.min(1100,X.measureText(s).width+48);dicaT=clock;X.globalAlpha=.82;box(960-w/2,852,w,48,'#10182a');X.globalAlpha=1;box(960-w/2,898,w,3,'#c9a86a');texto(s,960,886,28,'#ffe9b0','center',w-30)}
 /* ---------- avisos ---------- */
 var FILA=[];function avisar(m){m=teclas(m);for(var i=0;i<FILA.length;i++)if(FILA[i].m===m){FILA[i].t=Math.max(FILA[i].t,2.2);return}FILA.push({m:m,t:2.4+Math.min(2,m.length*.02),n:0});if(FILA.length>4)FILA.shift()}
@@ -51,7 +51,7 @@ c.addEventListener('pointermove',function(e){if(!ini||ini.ui!==UI)return;var p=p
 c.addEventListener('pointerup',function(e){var a=ini;ini=null;if(!a||a.ui!==UI||a.rolou||a.r==null)return;var r=acha(pos(e));if(r&&r[4]===a.r){UI.i=a.r;press('a');release('a')}});
 c.addEventListener('pointercancel',function(){ini=null})})();
 /* ---------- menu de pausa por assunto ---------- */
-(function(){var G3=[['Personagem',['Inventário','Construir e Receitas','Mobília e decoração','Agricultura','Status','Desbloqueios']],['Mundo',['Mapa','Diário de missões','Missões','Pedidos dos moradores','Comunidade','Respeito e confiança','História','Rádio','Clima e calendário','Descobertas das cavernas']],['Jogo',['Voltar ao jogo','Salvar','Configurações','Créditos','Apoiar o jogo','Menu principal (salva)']]];
+(function(){var G3=[['Personagem',['Inventário','Construir e Receitas','Construir e decorar','Agricultura','Status','Desbloqueios']],['Mundo',['Mapa','Diário de missões','Missões','Pedidos dos moradores','Comunidade','Respeito e confiança','História','Rádio','Clima e calendário','Descobertas das cavernas']],['Jogo',['Voltar ao jogo','Salvar','Configurações','Créditos','Apoiar o jogo','Menu principal (salva)']]];
 var pm=pauseMenu;pauseMenu=function(){pm();var l=UI.items,col=G3.map(function(g){return g[1].map(function(n){var a=l.filter(function(i){return i.label===n})[0];if(a)l=l.filter(function(i){return i!==a});return a}).filter(Boolean)});
 col[2]=col[2].concat(l);/* nada some: o que não está na lista vai para a última coluna */var m=Math.max(col[0].length,col[1].length,col[2].length),o=[];for(var r=0;r<m;r++)for(var k=0;k<3;k++)o.push(col[k][r]||{vazio:1,label:''});UI.items=o;UI.cols=3;UI.grupos=G3.map(function(g){return g[0]});UI.i=2};
 /* créditos da tela inicial e dia do save */

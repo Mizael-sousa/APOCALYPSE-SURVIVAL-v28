@@ -38,10 +38,8 @@ var it=interact;interact=function(){var i=dentro()&&!placing&&mira(),o=i!==false
 if(/m/.test(d.t)){o.on=o.on?0:1;toast(d.n+(o.on?' ligad':' desligad')+(o.t==='d_radio'?'o':'a'))}else if(/l/.test(d.t)){o.off=o.off?0:1}
 else if(/g/.test(d.t)){o.items=o.items||{};setObj(i,o);return chestMenu(i,o)}else if(d.q.length>1)o.r=((o.r||0)+1)%d.q.length;else return toast(d.n);setObj(i,o);beep(500,.06)};
 var pr=prompt_;prompt_=function(){var o=dentro()&&!placing&&W.o[mira()],d=o&&D[o.t];if(!d)return pr();return /[ml]/.test(d.t)?'OK: ligar/desligar':/g/.test(d.t)?'OK: abrir':d.q.length>1?'OK: girar':d.n};
-function colocar(id){var d=D[id];if(!dentro())return toast('Entre em uma casa para decorar');if(!canPay(BUILD[id][1]))return toast('Falta: '+cost(BUILD[id][1]));placing=id;close_();toast('OK: colocar   Voltar: cancelar')}
-function lista(c){var ids=Object.keys(D).filter(function(k){return D[k].cat===c});open_(CATS[c],ids.map(function(k){return{ico:k,label:D[k].n,fn:function(){open_(D[k].n,[{label:'Posicionar',fn:function(){colocar(k)}},{label:'Voltar',fn:function(){lista(c)}}],'Materiais (tem/precisa): '+cost(BUILD[k][1]),1,function(){lista(c)})}}}).concat({label:'Voltar',fn:decorar}),'',2,decorar)}
-function decorar(){open_('Mobília e decoração',CATS.map(function(n,c){return{label:n,fn:function(){lista(c)}}}).concat({label:'Voltar',fn:pauseMenu}),'',1,pauseMenu)}
-var pm=pauseMenu;pauseMenu=function(){pm();UI.items.splice(2,0,{label:'Mobília e decoração',fn:decorar})};
+/* v101: a escolha dos móveis acontece no catálogo de construção (lar101.js) */
+var pm=pauseMenu;pauseMenu=function(){pm();UI.items.splice(2,0,{label:'Construir e decorar',fn:function(){LAR101.abrir()}})};
 var pl=place;place=function(){var i=front(),d=D[placing];if(d&&/p/.test(d.t)&&dentro()&&W.g[i-N]===2)return toast('Coloque junto à parede do fundo');pl()};
 var it2=interact;interact=function(){if(placing&&D[placing]&&/p/.test(D[placing].t)&&W.g[front()-N]===2)return toast('Coloque junto à parede do fundo');it2()};
 /* músicas originais, geradas na hora */

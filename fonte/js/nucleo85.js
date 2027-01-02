@@ -1,6 +1,6 @@
 /* ===== v85: base compartilhada =====
    versão, recortes do atlas, sentar, caça e proteção de consumíveis. */
-var VERSAO='v100';
+var VERSAO='v101';
 var ATLAS=new Image();ATLAS.src='sprites/novo/atlas.png';
 /* desenha um recorte do atlas: n = nome, cx = centro, base = linha dos pés, e = escala */
 function atlas(n,cx,base,e,esp){var r=ATLAS85[n];if(!r||!ATLAS.width)return false;var w=r[2]*e,h=r[3]*e,s=X.imageSmoothingEnabled;X.imageSmoothingEnabled=false;
@@ -12,7 +12,7 @@ function atlasIco(n,x,y,s){var r=ATLAS85[n];if(!r||!ATLAS.width)return;var e=s/M
 function ganhou(l,pre){var t=[];for(var k in l)if(l[k]>0&&recebe(k,l[k]))t.push(l[k]+' '+IT[k]);if(t.length)toast((pre||'Recebeu: ')+t.join(', '))}
 
 /* ----- sentar em bancos e cadeiras ----- */
-var ASSENTO={cadeira:14,cadeirap:14,d_branca:14,d_banco:12,d_poltrona:12,d_sofa:12,d_verde:12,d_tw_banco:10,'dv_wooden-bench':14};
+var ASSENTO={cadeira:14,cadeirap:14,d_branca:14,d_banco:12,d_poltrona:12,d_sofa:12,d_verde:12,d_tw_banco:10,'dv_wooden-bench':14,f_banco:14,f_balanco:16};
 function sentar(i){P.sitB={x:P.x,y:P.y,k:P.cv?P.cv.k:-1};P.sit=i;P.x=(i%N+.5)*T;P.y=((i/N|0)+1)*T-ASSENTO[W.o[i].t]-6;P.dx=0;P.dy=1;held={};running=false;beep(150,.12,'triangle',.08)}
 function levantar(){if(!P)return;var b=P.sitB;if(P.sit!=null&&b&&b.k===(P.cv?P.cv.k:-1)){P.x=b.x;P.y=b.y}delete P.sit;delete P.sitB}
 (function(){

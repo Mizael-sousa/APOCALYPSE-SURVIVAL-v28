@@ -3,13 +3,14 @@ function clamp(v){return Math.max(-R,Math.min(R,v))}
 var oFront=front;front=function(){if(!placing){cur=null;return oFront()}
 if(!cur){cur={x:Math.round(P.dx),y:Math.round(P.dy)};held={};running=false}
 var x=Math.max(0,Math.min(N-1,(P.x/T|0)+cur.x)),y=Math.max(0,Math.min(N-1,(P.y/T|0)+cur.y));return y*N+x};
+/* v101: guarda o lugar da mira para continuar construindo */window.CURSOR101=function(v){if(v)cur=v;return cur&&{x:cur.x,y:cur.y,tocou:cur.tocou}};
 var D={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 var oPress=press;press=function(k){if(placing&&!UI&&!mapOpen&&!SL&&D[k]){audio();front();cur.x=clamp(cur.x+D[k][0]);cur.y=clamp(cur.y+D[k][1]);return}oPress(k)};
 var oDraw=drawWorld;drawWorld=function(ts){oDraw(ts);if(!placing||!cam)return;var z=CFG.zoom||1.25,i=front(),px=(P.x/T|0)-R,py=(P.y/T|0)-R;
 X.save();X.scale(z,z);X.translate(-Math.round(cam.x*z)/z,-Math.round(cam.y*z)/z);X.strokeStyle='rgba(255,230,140,.8)';X.lineWidth=3;X.setLineDash([12,8]);X.strokeRect(px*T,py*T,(R*2+1)*T,(R*2+1)*T);X.setLineDash([]);X.strokeStyle='#fff';X.strokeRect(i%N*T,(i/N|0)*T,T,T);X.restore()};
 document.getElementById('c').addEventListener('pointerdown',function(e){var r=this.getBoundingClientRect(),s=Math.min(r.width/1920,r.height/1080),x=(e.clientX-r.left-(r.width-1920*s)/2)/s,y=(e.clientY-r.top-(r.height-1080*s)/2)/s;audio();
 if(UI||!G.playing||mapOpen)return;
-if(placing&&cam){var z=CFG.zoom||1.25;front();cur.x=clamp(Math.floor((cam.x+x/z)/T)-(P.x/T|0));cur.y=clamp(Math.floor((cam.y+y/z)/T)-(P.y/T|0));return}
+if(placing&&(cam||P.cv)){var z=CFG.zoom||1.25,cam_=P.cv?{x:P.x-960/z,y:P.y-540/z}:cam,ax,ay;front();ax=cur.x;ay=cur.y;cur.x=clamp(Math.floor((cam_.x+x/z)/T)-(P.x/T|0));cur.y=clamp(Math.floor((cam_.y+y/z)/T)-(P.y/T|0));/* v101: segundo toque no mesmo lugar confirma */if(ax===cur.x&&ay===cur.y&&cur.tocou)press('a');else if(cur)cur.tocou=1;return}
 var h=Math.floor((x-525)/146);if(y>=900&&h>=0&&h<6){if(P.hot===h&&e.pointerType==='touch')press('x');P.hot=h}});
 var oPause=pauseMenu;pauseMenu=function(){oPause();UI.cols=2};
 window.drawRoofs=function(){houses().forEach(function(h){if(h.t[tileOf(P)])return;var a=1e9,b=-1,c=1e9,d=-1;for(var j in h.t){var x=j%N,y=j/N|0;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}

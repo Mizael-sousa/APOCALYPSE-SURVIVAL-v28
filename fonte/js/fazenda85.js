@@ -24,7 +24,7 @@ for(var k in NOVA){var v=NOVA[k];IT[k]=v[0];DESC[k]=v[1];CAT[k]=3;TOOLS.push(k);
 ICONE85.enxada='t_hoe';ICONE85.regador='t_watering-can';ICONE85.foice='t_sickle';
 var REGA=36;/* cada carga rega uma planta: cheio, atende 4 canteiros completos */window.REGA85=REGA;
 function som(){beep(620,.08,'sine',.06);beep(480,.14,'sine',.05)}
-function encher(i){var o=W.o[i];return P.eq==='regador'&&(W.g[i]===1&&!o||o&&(o.t==='reserv'||o.t==='tanque100'||/stone-well$/.test(o.t)))}
+function encher(i){var o=W.o[i];return P.eq==='regador'&&(W.g[i]===1&&!o||o&&(o.t==='reserv'||o.t==='tanque100'||o.t==='f_fonte'||/stone-well$/.test(o.t)))}
 /* canteiros e estufas (prévia, interface e cuidados) ficam em canteiro92.js */
 var it=interact;interact=function(){if(P.cv&&P.cv.k<100||placing||P.sit!=null)return it();var i=mira(),o=W.o[i];
 if(encher(i)){P.rega=REGA85;act(4);som();return toast('Regador cheio')}

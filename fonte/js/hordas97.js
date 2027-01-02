@@ -17,13 +17,13 @@ braseiro97:{n:'Braseiro',c:{pedra:5,madeira:4},v:[130,220,320],s:1,t:'Ilumina a 
 torre97:{n:'Torre de vigia',c:{madeira:12,pedra:8,ferro:3},v:[260,440,700],s:1,t:'Atira flechas sozinha em criaturas até 6 passos.',m:[{madeira:8,ferro:4},{pedra:10,ferro:6,medalha97:1}]},
 estandarte97:{n:'Estandarte da vitória',c:{madeira:3,tecido:2,medalha97:1},t:'Bandeira da vila. Quem defende a vila perto dela recupera vida.'}};
 /* construções comuns que a horda também pode quebrar */
-var VIDA={cerca:60,portao:110,porta:90,parede:130,paredep:280,janela:70,janelap:190};
+var VIDA={cerca:60,portao:110,porta:90,parede:130,paredep:280,janela:70,janelap:190,/* v101 */cpedra101:170,cferro101:150,csebe101:80,gferro101:190};
 var ALC=[390,440,500],DANO=[13,18,25];
 IT.medalha97='Medalha da vila';CAT.medalha97=1;DESC.medalha97='Prêmio por vencer uma horda. Melhora defesas ao nível 3 e faz o estandarte.';
 Object.keys(D).forEach(function(k){BUILD[k]=[D[k].n,D[k].c];if(D[k].s)SOLID[k]=1;BLOCOS85[k]=1;if(D[k].m)USO[k]=8});SOLID.estandarte97=1;
 TABS.splice(3,0,['Defesa',Object.keys(D)]);
 var inf=window.INFO;window.INFO=function(k){return D[k]?D[k].t:inf(k)};
-function vidaMax(o){return D[o.t]&&D[o.t].v?D[o.t].v[(o.n||1)-1]:VIDA[o.t]||0}
+function vidaMax(o){return D[o.t]&&D[o.t].v?D[o.t].v[(o.n||1)-1]:VIDA[o.sk]||VIDA[o.t]||0}
 function quebravel(i){var o=W.o[i];return !!(o&&W.diff[i]===o&&SOLID[o.t]&&!o.open&&vidaMax(o))}
 
 /* ---------- estado ---------- */
