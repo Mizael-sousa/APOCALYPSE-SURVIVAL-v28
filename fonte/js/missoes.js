@@ -50,7 +50,7 @@ UI.items.unshift(m.e[id]==null?{label:'! Missão: '+q[0],fn:function(){say(PEOPL
 var t=0,hud='',ck=checkQuests;checkQuests=function(dt){ck(dt);if((t-=dt)>0||P.hp<=0)return;t=.5;var m=M(),e=etapa(m.on);if(!e){hud='';return}
 var o=e[2](),f=o.filter(function(x){return x[1]<x[2]})[0];hud=nome(m.on)+': '+(f?f[0]+' '+f[1]+'/'+f[2]:'entregar no Diário');
 if(m.on!=='m'&&!UI&&!e[3]&&!f)avancar()};
-var dh=drawHUD;drawHUD=function(){dh();if(hud&&!UI&&P.hp>0)faixaMissao(hud)};
+var dh=drawHUD;drawHUD=function(){dh();if(hud&&!UI&&P.hp>0&&!(window.LEND102&&LEND102.lt()))faixaMissao(hud)};
 var mg=migrate;migrate=function(){mg();M();hud=''};
 var pm=pauseMenu;pauseMenu=function(){pm();UI.items=UI.items.filter(function(x){return x.label!=='Campanha'});UI.items.splice(1,0,{label:'Diário de missões',fn:diario})};
 window.MIS={Q:Q,M:M,aceitar:aceitar,acompanhar:acompanhar,avancar:avancar,etapa:etapa,diario:diario,ver:ver,oficina:oficina,bunker:bunker};

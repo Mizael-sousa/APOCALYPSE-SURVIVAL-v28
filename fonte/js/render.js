@@ -21,6 +21,7 @@ if(CFG.part&&Math.random()<dt*2)parts.push({x:P.x+Math.random()*1200-600,y:P.y-4
 corpses=corpses.filter(c=>(c.t+=dt)<(c.k==='lobo'?BICHOS89.DURA:2.4))}
 /* ===== chão: blocos de 8x8 quadrados desenhados uma vez e guardados ===== */
 var ESTC=new Image(),ARV=new Image();ESTC.src='sprites/novo/chao_estacoes.png';ARV.src='sprites/novo/arvores.png';
+var SEMG={};/* quadrados sem capim: arenas das lendas */
 var BLOCO={},blocoN=0,blocoDe=null,LUZES=[],DESENHA_CHAO=[];
 function sujaChao(){BLOCO={};blocoN=0}
 function ehGrama(x,y){if(x<0||y<0||x>=N||y>=N)return true;var i=y*N+x;return W.g[i]===0&&!isTrail(x,y)&&!(P.road&&P.road[i])&&!P.floor[i]}
@@ -81,7 +82,7 @@ function ventoForca(){return window.VENTO84?VENTO84():0}
 function drawArvore(q){var e=season(),h=q.h%3;if(h===1&&e!==3&&q.h%9!==1)h=q.h%2*2;/* árvore seca é rara fora do inverno */
 var x=q.x+32-54,y=q.oy+64-144,f=ventoForca(),a=(1.1+f*1.9)*(h===1?.35:1),s=Math.sin(clock*(1.3+f*.5)+q.h%17)*a+Math.sin(clock*.7+q.h%11)*a*.4+f*1.5,im=ARV.width?ARV:IMG.cenario,l=ARV.width?e*64:0;
 X.drawImage(im,h*48,l,48,20,x+s,y,108,45);X.drawImage(im,h*48,l+20,48,20,x+s*.55,y+45,108,45);X.drawImage(im,h*48,l+40,48,24,x+s*.15,y+90,108,54)}
-function drawWorld(){var z=CFG.zoom||1.25,vw=1920/z,vh=1080/z,tx=Math.max(0,Math.min(N*T-vw,P.x-vw/2)),ty=Math.max(0,Math.min(N*T-vh,P.y-vh/2));
+function drawWorld(){var z=CFG.zoom||1.25,vw=1920/z,vh=1080/z,F=window.FOCO98&&FOCO98()||P,tx=Math.max(0,Math.min(N*T-vw,F.x-vw/2)),ty=Math.max(0,Math.min(N*T-vh,F.y-vh/2));
 if(!cam||Math.hypot(cam.x-tx,cam.y-ty)>600)cam={x:tx,y:ty};var sm=1-Math.exp(-12*fdt);cam.x+=(tx-cam.x)*sm;cam.y+=(ty-cam.y)*sm;
 var cx=Math.round(cam.x*z)/z,cy=Math.round(cam.y*z)/z,list=[],est=season(),x,y,i,o,h,t;LUZES=[[P.x,P.y,P.eq==='tocha'||count('lanterna')?340:150,P.eq==='tocha'||count('lanterna')?.5:0]];
 if(!blocoDe||blocoDe[0]!==W||blocoDe[1]!==est||blocoDe[2]!==P.road){blocoDe=[W,est,P.road];sujaChao()}
@@ -92,7 +93,7 @@ for(y=cy/512|0;y*512<cy+vh&&y*8<N;y++)for(x=cx/512|0;x*512<cx+vw&&x*8<N;x++)X.dr
 DESENHA_CHAO.forEach(function(f){f(list)});
 for(y=y0;y<y1;y++)for(x=x0;x<x1;x++){i=y*N+x;o=W.o[i];h=hsh(x,y);
 if(W.g[i]===3&&window.ehPonte&&ehPonte(x,y))desenhaPonte(x,y);
-else if(!o&&h%7<2&&ehGrama(x,y))X.drawImage(ESTC,(h%59===1?5+h%2:4)*32,est*32,32,32,x*T+Math.sin(clock*2+x)*2,y*T,T,T);
+else if(!o&&h%7<2&&!SEMG[i]&&ehGrama(x,y))X.drawImage(ESTC,(h%59===1?5+h%2:4)*32,est*32,32,32,x*T+Math.sin(clock*2+x)*2,y*T,T,T);
 if(o)list.push({y:o.t==='pedra'?y*T+38+((h>>>8)%7)-3:o.t==='portao'?y*T+(o.open?8:36):y*T+60,o:o,x:x*T,oy:y*T,h:h})}
 foes.forEach(e=>{if(e.px===undefined){e.px=e.x;e.py=e.y;e.ph=e.hp;e.dor=0;e.d=0}var dx=e.x-e.px,dy=e.y-e.py,m=Math.hypot(dx,dy)/Math.max(.001,fdt);if(m>18)e.d=dirOf(dx,dy);if(e.hp<e.ph){e.dor=.3;e.hurt=clock}e.dor-=fdt;e.px=e.x;e.py=e.y;e.ph=e.hp;
 var a=e.dor>0?6:e.c>.75?3:m>96?2:m>6?1:0;if(a===3)e.d=e.ax!=null?dirOf(e.ax-e.x,e.ay-e.y):dirOf(P.x-e.x,P.y-e.y);list.push({y:e.y+20,e:e,a:a,f:a===3?Math.min(5,(1.2-e.c)*13|0):(clock*(a===2?14:8)+e.w*9|0)%6})});
@@ -100,7 +101,7 @@ var a=e.dor>0?6:e.c>.75?3:m>96?2:m>6?1:0;if(a===3)e.d=e.ax!=null?dirOf(e.ax-e.x,
 list.sort((a,b)=>a.y-b.y).forEach(q=>{if(q.fn)q.fn();else if(q.o&&window.drawWall&&drawWall(q)){}else if(q.o){var o=q.o,tree=o.t==='arvore';
 X.globalAlpha=o.open?.35:(tree&&Math.abs(P.x-q.x-32)<50&&P.y<q.y&&P.y>q.y-130?.45:1);shadow(q.x+32,q.oy+58,tree?34:24);
 if(tree)drawArvore(q);else if(OBJ.indexOf(o.t)>=0)X.drawImage(IMG.cenario,OBJ.indexOf(o.t)*48,0,48,64,q.x-16,q.oy-64,96,128);X.globalAlpha=1}
-else if(q.e){var e=q.e;shadow(e.x,e.y+20,20);X.globalAlpha=q.a===6?.6:1;frame(e.k,q.a,e.d,q.f,e.x,e.y);X.globalAlpha=1;if(e.hp<(e.max||KIND[e.k][0])||Math.hypot(e.x-P.x,e.y-P.y)<420){var tp={golem:90,orc:76,bruto97:112}[e.k]||62;box(e.x-30,e.y-tp,60,8,'#200c12');box(e.x-29,e.y-tp+1,58*Math.max(0,e.hp)/(e.max||KIND[e.k][0]),6,'#e8504a')}}
+else if(q.e){var e=q.e;if(!e.semS)shadow(e.x,e.y+20,e.chefe?58:20);X.globalAlpha=q.a===6?.6:1;frame(e.k,q.a,e.d,q.f,e.x,e.y);X.globalAlpha=1;if(!e.chefe&&!e.eco&&(e.hp<(e.max||KIND[e.k][0])||Math.hypot(e.x-P.x,e.y-P.y)<420)){var tp={golem:90,orc:76,bruto97:112}[e.k]||62;box(e.x-30,e.y-tp,60,8,'#200c12');box(e.x-29,e.y-tp+1,58*Math.max(0,e.hp)/(e.max||KIND[e.k][0]),6,'#e8504a')}}
 else if(q.c)frame(q.c.k,7,q.c.d,Math.min(5,q.c.t*9|0),q.c.x,q.c.y);
 else if(q.an)drawAnimal(q.an);else if(q.np)drawNpc(q.np);else desenhaJogador()});
 if(window.drawRoofs)drawRoofs();

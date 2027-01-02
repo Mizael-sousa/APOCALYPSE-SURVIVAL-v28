@@ -281,5 +281,5 @@ var b=OF99.vizinho(S.els,e,k);if(b){S.f=b.id;if(b.id[0]==='i'){S.k=itens(CATS[S.
 /* ---------- conforto: casa enfeitada cura mais ---------- */
 var CF={t:-1,n:0};
 function conforto(){if(!dentro())return 0;if(clock<CF.t&&CF.w===W&&CF.m===MAPA_V)return CF.n;var v={},n=0;for(var i in W.o){var o=W.o[i];if(!o)continue;var k=o.sk||o.t;if((K[k]||DEC[k])&&!v[k]){v[k]=1;n++}(o.s||[]).forEach(function(u){if(!v[u.t]){v[u.t]=1;n++}})}CF={t:clock+2,w:W,m:MAPA_V,n:Math.min(20,n)};return CF.n}
-LAR101={K:K,PISOS:PISOS,CASA:CASA,piso:piso,cor:cor,giro:function(){return GIRO},abrir:abrir,conforto:conforto,girar:girar,trocar:trocar,CATS:CATS,itens:itens,serve:serve,ferramenta:ferramenta,barra:function(){return BARRA},fachada:fachada,pinta:pinta};
+LAR101={novo:novo,ART:ART,K:K,PISOS:PISOS,CASA:CASA,piso:piso,cor:cor,giro:function(){return GIRO},abrir:abrir,conforto:conforto,girar:girar,trocar:trocar,CATS:CATS,itens:itens,serve:serve,ferramenta:ferramenta,barra:function(){return BARRA},fachada:fachada,pinta:pinta};
 })();

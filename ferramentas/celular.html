@@ -15,7 +15,7 @@ html,body{margin:0;background:#000;overflow:hidden;height:100%;touch-action:none
 body.menu #alav,body.menu #base,body.menu #pino,body.menu .acao{display:none}
 body.menu .seta,body.menu .t[data-k=back]{display:flex}
 /* canteiro e comunidade: tudo se toca direto, os botões só cobririam os slots */
-body.canteiro .t{display:none!important}
+body.canteiro .t,body.cena .t,body.cena #alav,body.cena #base,body.cena #pino{display:none!important}
 /* modo construção: a barra de baixo traz trocar, girar, mover e catálogo */
 body.obra .acao{display:none}body.obra .t[data-k=back]{display:flex}body.obra #alav{width:24%}body.obra .t[data-k=a]{font-size:11px}
 body.inicio .t{display:none!important}
@@ -46,7 +46,7 @@ z.addEventListener('pointerdown',function(v){v.preventDefault();if(id!==null)ret
 z.addEventListener('pointermove',function(v){if(v.pointerId===id)move(v)});
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(n){z.addEventListener(n,function(v){if(v.pointerId===id)solta()})});
 addEventListener('resize',repouso);repouso();
-var era=false;setInterval(function(){var m=!!UI||mapOpen||!G.playing;document.body.classList.toggle('menu',m);document.body.classList.toggle('inicio',!G.playing);var ob=!!placing&&!m;if(ob!==document.body.classList.contains('obra')){document.body.classList.toggle('obra',ob);document.querySelector('.t[data-k=a]').textContent=ob?'COLOCAR':'USAR';document.querySelector('.t[data-k=back]').textContent=ob?'PRONTO':'VOLTAR';repouso()}document.body.classList.toggle('canteiro',!!(UI&&(UI.canteiro||UI.cheia)));if(m&&!era&&id!==null)solta();era=m},80);
+var era=false;setInterval(function(){var m=!!UI||mapOpen||!G.playing;document.body.classList.toggle('menu',m);document.body.classList.toggle('inicio',!G.playing);var ob=!!placing&&!m;if(ob!==document.body.classList.contains('obra')){document.body.classList.toggle('obra',ob);document.querySelector('.t[data-k=a]').textContent=ob?'COLOCAR':'USAR';document.querySelector('.t[data-k=back]').textContent=ob?'PRONTO':'VOLTAR';repouso()}document.body.classList.toggle('canteiro',!!(UI&&(UI.canteiro||UI.cheia)));document.body.classList.toggle('cena',!UI&&!!window.LEND102&&LEND102.cena());if(m&&!era&&id!==null)solta();era=m},80);
 addEventListener('contextmenu',function(v){v.preventDefault()});
 })();
 </script>

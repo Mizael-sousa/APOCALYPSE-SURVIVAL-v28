@@ -76,3 +76,8 @@
 73. v101: cabana de toras, chalé, casa de tijolos e casarão: três telhados, entrar, mobiliar, sair, salvar e voltar; janelas acesas à noite.
 74. v101: cercas e portões novos ligam entre si, seguram a horda e quebram; portão pode ir em cima de uma cerca.
 75. v101: luzes acendem e apagam, fonte dá água e enche o regador, bancos e balanço dão para sentar, decoração soma até +20 de conforto.
+76. v102: Menu > Lendas: silhuetas, rumo de cada arena, marcar e tirar do mapa; achar a arena mostra o nome do lugar e a estrela no mapa.
+77. v102: altar: falta de oferenda, Ceifador só à noite, aviso de horda a caminho; apresentação completa e pulada com OK ou toque.
+78. v102: lutas: Besta tonta ao bater no pilar, Loba cansada após três saltos, brotos protegem e curam o Ancião, acertar o Ceifador verdadeiro apaga as cópias; fúria de cada um.
+79. v102: morrer, fugir ou salvar no meio da luta: a lenda volta a dormir e a oferenda continua valendo; revanche após 5 dias, mais forte.
+80. v102: recompensas com a mochila cheia chegam depois; efeito das quatro relíquias; quatro troféus em Construir e decorar > Enfeites; não se constrói dentro da arena.
